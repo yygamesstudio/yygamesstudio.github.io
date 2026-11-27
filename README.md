@@ -25,7 +25,8 @@ games/<game-slug>/      one folder per game or app:
 4. In `privacy.html` (root), add one line for the new app's policy.
 5. `app-ads.txt`: nothing to do if the new app uses the same AdMob account.
 
-## Placeholders still to fill
-- `[CONTACT EMAIL]` — public support email (home, privacy pages, support pages).
+## Before / after launch
+- Support email is `support@yygamesstudio.com` (forwarded to the owner's inbox by the domain registrar).
 - Play Store button: in `games/chroma-carousel/index.html`, replace the "Coming soon" span (see the
   `PLAY_LINK` comment) once the game is live, and change the home card pill to "Android".
+- Rename `CNAME.pending` to `CNAME` once yygamesstudio.com's DNS points at GitHub Pages.
