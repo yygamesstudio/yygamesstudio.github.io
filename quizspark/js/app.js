@@ -304,7 +304,7 @@
         h("button", { type: "button", class: "icon-btn", "aria-label": t("back"), onclick: tap(leaveGame) }, ic("close")),
         h("div", { class: "chip", style: grad(c.c1, c.c2) }, ic("cat_" + c.id, 18), " " + catName(g.cat)),
         h("div", { class: "stat" }, h("span", { id: "streak", class: "streak s" + Math.min(3, Math.floor((g.streak + 2) / 3)) }, ic("flame", 18), " " + g.streak), h("span", { class: "xpv" }, d.xp.toLocaleString() + " XP"))),
-      h("div", { class: "qno" }, `${g.practice ? t("practice") + " · " : ""}${t("question")} ${g.item.pos.toLocaleString()} ${t("of")} ${total.toLocaleString()}`),
+      h("div", { class: "qno" }, `${g.practice ? t("practice") + " · " : ""}${t("question")} ${g.item.pos.toLocaleString()} ${t("of")} ${total.toLocaleString()}`, q.d ? h("span", { class: "lv lv" + q.d }, t("lv" + q.d)) : null),
       h("div", { class: "bar thin" }, h("i", { style: `width:${Math.round(g.item.pos / total * 100)}%` })),
       h("div", { class: "timer" + (g.answered ? " off" : "") }, h("div", { class: "tbar" }, h("i", { id: "tfill", style: "width:100%" })), h("span", { id: "tsec" }, (q.t || TIME) + "")),
       h("section", { class: "qcard" }, h("h2", {}, q.q)), h("div", { class: "opts" }, opts), g.answered ? null : helpRow(g), fb);

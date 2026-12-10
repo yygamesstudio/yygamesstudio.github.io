@@ -5,7 +5,7 @@ const STR = {
   en: {
     appName: "QuizSpark", tagline: "Play. Learn. Rise.", studio: "yygamesstudio", presents: "presents",
     play: "Play", weekly: "Weekly", ranks: "Ranks", apps: "Apps", me: "Me",
-    chooseCat: "Choose a category", question: "Question", of: "of", correct: "Correct!", wrong: "Not quite", timeup: "Time's up!", next: "Next", continue: "Continue",
+    chooseCat: "Choose a category", lv1: "Easiest", lv2: "Very easy", lv3: "Easy", lv4: "Hard", lv5: "Very hard", lv6: "Super hard", lv7: "God level", question: "Question", of: "of", correct: "Correct!", wrong: "Not quite", timeup: "Time's up!", next: "Next", continue: "Continue",
     rightAnswer: "Right answer", streak: "Streak", xp: "XP", jump: "Go to question", jumpHint: "Enter a question number", go: "Go", cancel: "Cancel", done: "Done",
     allDone: "You have finished every question in this category!", restart: "Start again from Q1", back: "Back", ok: "OK", yes: "Yes", no: "No",
     cat_gk: "General Knowledge", cat_science: "Science", cat_maths: "Maths", cat_technology: "Technology", cat_history: "History", cat_aptitude: "Aptitude",
@@ -32,7 +32,7 @@ const STR = {
   hi: {
     appName: "क्विज़स्पार्क", tagline: "खेलो। सीखो। आगे बढ़ो।", studio: "yygamesstudio", presents: "प्रस्तुत करता है",
     play: "खेलें", weekly: "साप्ताहिक", ranks: "रैंक", apps: "ऐप्स", me: "मेरा",
-    chooseCat: "श्रेणी चुनें", question: "प्रश्न", of: "/", correct: "सही!", wrong: "गलत", timeup: "समय समाप्त!", next: "आगे", continue: "जारी रखें",
+    chooseCat: "श्रेणी चुनें", lv1: "सबसे आसान", lv2: "बहुत आसान", lv3: "आसान", lv4: "कठिन", lv5: "बहुत कठिन", lv6: "अति कठिन", lv7: "गॉड लेवल", question: "प्रश्न", of: "/", correct: "सही!", wrong: "गलत", timeup: "समय समाप्त!", next: "आगे", continue: "जारी रखें",
     rightAnswer: "सही उत्तर", streak: "लगातार", xp: "XP", jump: "प्रश्न पर जाएँ", jumpHint: "प्रश्न संख्या लिखें", go: "जाएँ", cancel: "रद्द करें", done: "पूरा",
     allDone: "आपने इस श्रेणी के सभी प्रश्न पूरे कर लिए हैं!", restart: "प्रश्न 1 से फिर शुरू करें", back: "वापस", ok: "ठीक है", yes: "हाँ", no: "नहीं",
     cat_gk: "सामान्य ज्ञान", cat_science: "विज्ञान", cat_maths: "गणित", cat_technology: "प्रौद्योगिकी", cat_history: "इतिहास", cat_aptitude: "अभिक्षमता",
