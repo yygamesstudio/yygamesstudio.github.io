@@ -72,6 +72,8 @@ button { font: inherit; color: inherit; cursor: pointer; border: 0; background: 
 .chip { padding: 8px 14px; border-radius: 999px; color: #fff; font-weight: 800; font-size: .9rem; flex: 1; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .stat { display: flex; flex-direction: column; align-items: flex-end; font-weight: 800; font-size: .8rem; line-height: 1.2; } .xpv { color: var(--violet); }
 .qno { font-weight: 800; color: var(--muted); font-size: .85rem; }
+.lv { display: inline-block; margin-left: 8px; padding: 1px 9px; border-radius: 99px; color: #fff; font-size: .75rem; background: #15803d; }
+.lv3 { background: #0f766e; } .lv4 { background: #a16207; } .lv5 { background: #c2410c; } .lv6 { background: #b91c1c; } .lv7 { background: #6d28d9; }
 .timer { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; } .timer.off { opacity: .35; }
 .tbar { flex: 1; height: 10px; border-radius: 10px; background: var(--line); overflow: hidden; } .tbar i { display: block; height: 100%; background: linear-gradient(90deg, var(--teal), var(--sun)); transition: width .1s linear; } .tbar.low i { background: linear-gradient(90deg, var(--coral), var(--pink)); }
 #tsec { font-weight: 900; width: 28px; text-align: right; }
