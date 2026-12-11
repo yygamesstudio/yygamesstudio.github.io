@@ -9,8 +9,8 @@ const STR = {
     rightAnswer: "Right answer", streak: "Streak", xp: "XP", jump: "Go to question", jumpHint: "Enter a question number", go: "Go", cancel: "Cancel", done: "Done",
     allDone: "You have finished every question in this category!", restart: "Start again from Q1", back: "Back", ok: "OK", yes: "Yes", no: "No",
     cat_gk: "General Knowledge", cat_science: "Science", cat_maths: "Maths", cat_technology: "Technology", cat_history: "History", cat_aptitude: "Aptitude",
-    desc_gk: "A little of everything about the world around you.", desc_science: "From atoms to planets, the way things work.", desc_maths: "Numbers, shapes and quick thinking.",
-    desc_technology: "Computers, code and the digital world.", desc_history: "People and events that shaped the world.", desc_aptitude: "Puzzles, series and reasoning.",
+    desc_gk: "India's states, symbols, sports, festivals and more.", desc_science: "From atoms to planets, the way things work.", desc_maths: "Numbers, shapes and quick thinking.",
+    desc_technology: "Computers, internet safety, ISRO and Digital India.", desc_history: "India's kings, heroes and freedom struggle.", desc_aptitude: "Puzzles, series and reasoning.",
     solved: "answered", accuracy: "accuracy",
     rank: "Rank", nextRank: "Next rank", toNext: "{n} XP to go", maxRank: "Top rank reached!", rankUp: "Rank up!", youAre: "You are now", stats: "Your stats",
     totalCorrect: "Correct answers", bestStreak: "Best streak", badges: "Badges", locked: "Locked", unlocked: "{n} of {t} unlocked", newBadge: "New badge!",
@@ -26,7 +26,7 @@ const STR = {
     settings: "Settings", language: "Language", sound: "Sound", vibration: "Vibration", on: "On", off: "Off", server: "Server address", serverHint: "Leaderboards need the yygamesstudio server.", save: "Save",
     reset: "Reset progress", resetTitle: "Reset progress?", resetMsg: "This erases your XP, rank, badges and question progress on this phone. Your name, photo and settings stay.", erase: "Erase",
     quitTitle: "Leave this question set?", stay: "Stay", leave: "Leave", exit: "Exit",
-    online: "Online", connecting: "Connecting...", version: "v2.0 - Works offline; online features use the yygamesstudio server",
+    online: "Online", connecting: "Connecting...", version: "v2.3 - Works offline; online features use the yygamesstudio server",
     loadFail: "Could not load these questions.", sync: "Synced", lang_en: "English", lang_hi: "हिन्दी", chooseLang: "Choose your language", changeLater: "You can change this anytime in Settings.", skipIntro: "Tap to skip"
   },
   hi: {
@@ -36,8 +36,8 @@ const STR = {
     rightAnswer: "सही उत्तर", streak: "लगातार", xp: "XP", jump: "प्रश्न पर जाएँ", jumpHint: "प्रश्न संख्या लिखें", go: "जाएँ", cancel: "रद्द करें", done: "पूरा",
     allDone: "आपने इस श्रेणी के सभी प्रश्न पूरे कर लिए हैं!", restart: "प्रश्न 1 से फिर शुरू करें", back: "वापस", ok: "ठीक है", yes: "हाँ", no: "नहीं",
     cat_gk: "सामान्य ज्ञान", cat_science: "विज्ञान", cat_maths: "गणित", cat_technology: "प्रौद्योगिकी", cat_history: "इतिहास", cat_aptitude: "अभिक्षमता",
-    desc_gk: "आपके आसपास की दुनिया के बारे में थोड़ा-थोड़ा सब कुछ।", desc_science: "परमाणु से ग्रहों तक, चीज़ें कैसे काम करती हैं।", desc_maths: "संख्याएँ, आकृतियाँ और तेज़ सोच।",
-    desc_technology: "कंप्यूटर, कोड और डिजिटल दुनिया।", desc_history: "वे लोग और घटनाएँ जिन्होंने दुनिया को गढ़ा।", desc_aptitude: "पहेलियाँ, श्रेणियाँ और तर्क।",
+    desc_gk: "भारत के राज्य, प्रतीक, खेल, त्योहार और बहुत कुछ।", desc_science: "परमाणु से ग्रहों तक, चीज़ें कैसे काम करती हैं।", desc_maths: "संख्याएँ, आकृतियाँ और तेज़ सोच।",
+    desc_technology: "कंप्यूटर, इंटरनेट सुरक्षा, इसरो और डिजिटल इंडिया।", desc_history: "भारत के राजा, वीर और स्वतंत्रता संग्राम।", desc_aptitude: "पहेलियाँ, श्रेणियाँ और तर्क।",
     solved: "हल किए", accuracy: "सटीकता",
     rank: "रैंक", nextRank: "अगली रैंक", toNext: "{n} XP और चाहिए", maxRank: "सर्वोच्च रैंक मिल गई!", rankUp: "रैंक बढ़ी!", youAre: "अब आप हैं", stats: "आपके आँकड़े",
     totalCorrect: "सही उत्तर", bestStreak: "सबसे लंबी लगातार जीत", badges: "बैज", locked: "बंद", unlocked: "{t} में से {n} खुले", newBadge: "नया बैज!",
@@ -53,7 +53,7 @@ const STR = {
     settings: "सेटिंग्स", language: "भाषा", sound: "ध्वनि", vibration: "कंपन", on: "चालू", off: "बंद", server: "सर्वर पता", serverHint: "लीडरबोर्ड के लिए yygamesstudio सर्वर चाहिए।", save: "सहेजें",
     reset: "प्रगति रीसेट करें", resetTitle: "प्रगति रीसेट करें?", resetMsg: "इस फ़ोन पर आपका XP, रैंक, बैज और प्रश्न-प्रगति मिट जाएगी। नाम, फ़ोटो और सेटिंग्स बनी रहेंगी।", erase: "मिटाएँ",
     quitTitle: "इस प्रश्न-सेट से बाहर जाएँ?", stay: "रुकें", leave: "बाहर जाएँ", exit: "बाहर निकलें",
-    online: "ऑनलाइन", connecting: "जुड़ रहा है...", version: "v2.0 - ऑफ़लाइन चलता है; ऑनलाइन सुविधाएँ yygamesstudio सर्वर से",
+    online: "ऑनलाइन", connecting: "जुड़ रहा है...", version: "v2.3 - ऑफ़लाइन चलता है; ऑनलाइन सुविधाएँ yygamesstudio सर्वर से",
     loadFail: "प्रश्न लोड नहीं हो सके।", sync: "सिंक हुआ", lang_en: "English", lang_hi: "हिन्दी", chooseLang: "अपनी भाषा चुनें", changeLater: "आप इसे कभी भी सेटिंग्स में बदल सकते हैं।", skipIntro: "छोड़ने के लिए टैप करें"
   }
 };
@@ -134,7 +134,7 @@ const BADGES = [
 ];
 /* ---------------- Countries (flag = emoji from ISO code) ---------------- */
 const COUNTRIES = "AF Afghanistan|AR Argentina|AU Australia|AT Austria|BD Bangladesh|BE Belgium|BT Bhutan|BR Brazil|BG Bulgaria|KH Cambodia|CA Canada|CL Chile|CN China|CO Colombia|HR Croatia|CU Cuba|CZ Czechia|DK Denmark|EG Egypt|ET Ethiopia|FI Finland|FR France|DE Germany|GH Ghana|GR Greece|HK Hong Kong|HU Hungary|IS Iceland|IN India|ID Indonesia|IR Iran|IQ Iraq|IE Ireland|IL Israel|IT Italy|JP Japan|JO Jordan|KZ Kazakhstan|KE Kenya|KW Kuwait|LA Laos|LB Lebanon|MY Malaysia|MV Maldives|MX Mexico|MN Mongolia|MA Morocco|MM Myanmar|NP Nepal|NL Netherlands|NZ New Zealand|NG Nigeria|NO Norway|OM Oman|PK Pakistan|PE Peru|PH Philippines|PL Poland|PT Portugal|QA Qatar|RO Romania|RU Russia|SA Saudi Arabia|RS Serbia|SG Singapore|ZA South Africa|KR South Korea|ES Spain|LK Sri Lanka|SE Sweden|CH Switzerland|TW Taiwan|TH Thailand|TR Türkiye|UG Uganda|UA Ukraine|AE United Arab Emirates|GB United Kingdom|US United States|UZ Uzbekistan|VE Venezuela|VN Vietnam|ZM Zambia|ZW Zimbabwe"
-  .split("|").map(s => ({ code: s.slice(0, 2), name: s.slice(3) }));
+  .split("|").map(s => ({ code: s.slice(0, 2), name: s.slice(3) })).sort((a, b) => (b.code === "IN") - (a.code === "IN"));
 const flag = code => code && /^[A-Z]{2}$/.test(code) ? String.fromCodePoint(...[...code].map(c => 127397 + c.charCodeAt(0))) : "🏳️";
 const countryName = code => (COUNTRIES.find(c => c.code === code) || {}).name || "";
 
@@ -170,6 +170,8 @@ const Store = {
     // saves from test builds still hold the old USB address: move them over unless the player typed it themselves
     if (this.data.server === "http://localhost:8787" && !this.data.serverChosen) this.data.server = DEFAULT_SERVER;
     const w = weekId(); if (this.data.week.id !== w) this.data.week = { id: w, xp: 0 };
+    // a new question set: start each category from question 1 again (XP, rank, badges and streaks stay)
+    if (this.data.bank !== BANK) { this.data.prog = {}; if (this.data.daily && this.data.daily.mistakes) this.data.daily.mistakes = []; this.data.bank = BANK; }
     return this.data;
   },
   save() { try { localStorage.setItem(this.KEY, JSON.stringify(this.data)); } catch (e) { console.warn("save failed", e); } },
@@ -184,17 +186,18 @@ const Store = {
 };
 
 /* ---------------- Questions ---------------- */
+const BANK = "v4";                              // the question set; a new one starts every category again from question 1
 const Questions = {
   index: null, cache: {},                       // cache["en/science"] = [questions]
   async init() {
-    if (!this.index) { const r = await fetch("data/v3/index.json"); if (!r.ok) throw new Error("question index"); this.index = await r.json(); }
+    if (!this.index) { const r = await fetch("data/" + BANK + "/index.json"); if (!r.ok) throw new Error("question index"); this.index = await r.json(); }
     return this.index;
   },
   /* load one category in one language, only when it is first needed */
   async ensure(cat, lang) {
     const key = (lang || I18N.lang) + "/" + cat;
     if (!this.cache[key]) {
-      const r = await fetch("data/v3/" + key + ".json"); if (!r.ok) throw new Error("questions " + key);
+      const r = await fetch("data/" + BANK + "/" + key + ".json"); if (!r.ok) throw new Error("questions " + key);
       this.cache[key] = (await r.json()).questions;
     }
     return this.cache[key];
