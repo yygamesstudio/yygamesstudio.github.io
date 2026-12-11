@@ -267,3 +267,20 @@ h1:focus, h2:focus { outline: none; }
 #webad { position: fixed; left: 0; right: 0; bottom: 0; height: 66px; display: none; align-items: center; justify-content: center; background: #fff; border-top: 1px solid #deddf0; z-index: 5; }
 body.has-webad #webad { display: flex; }
 body.has-webad .screen.game { padding-bottom: 110px; }
+
+/* QuizSpark 3: new subjects, levels and goals */
+.pat-geography::before { background-image: repeating-radial-gradient(circle at 80% 20%, #fff 0 2px, transparent 2px 14px); }
+.pat-polity::before { background-image: repeating-linear-gradient(0deg, #fff 0 2px, transparent 2px 18px); }
+.pat-economy::before { background-image: radial-gradient(circle, #fff 0 5px, transparent 6px); background-size: 30px 30px; opacity: .12; }
+.pat-english::before { background-image: repeating-linear-gradient(45deg, #fff 0 2px, transparent 2px 14px); }
+.pat-research::before { background-image: linear-gradient(30deg, #fff 1px, transparent 1px), linear-gradient(150deg, #fff 1px, transparent 1px); background-size: 26px 26px; }
+.cat-tag { align-self: flex-start; margin: 2px 0; padding: 1px 9px; border-radius: 99px; background: rgb(255 255 255 / .28); font-size: .7rem; font-weight: 800; }
+.skill-card { display: flex; align-items: center; gap: 12px; width: 100%; text-align: left; margin-top: 12px; padding: 12px 14px; border-radius: 20px; background: #f1f5ff; border: 2px solid #d6e0ff; }
+.skill-card .grow { display: flex; flex-direction: column; } .skill-card small { color: var(--muted); } .skill-card b { font-size: 1.05rem; }
+.skill-ic { flex: none; width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; color: #fff; font-weight: 900; font-size: 1.3rem; box-shadow: 0 6px 14px rgb(60 40 160 / .2); }
+.steps { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 6px; }
+.step-b { min-height: 42px; border-radius: 14px; color: #fff; font-weight: 800; font-size: .85rem; }
+.goals { display: grid; gap: 8px; margin: 10px 0; }
+.goal-b { min-height: 48px; border-radius: 16px; background: var(--soft); font-weight: 800; color: var(--ink); border: 2px solid transparent; }
+.goal-b.on { border-color: var(--violet); background: #efe9ff; }
+.csr-r { display: inline-flex; align-items: center; gap: 8px; } .lvl-t { font-size: .75rem; font-weight: 800; color: var(--violet); }
