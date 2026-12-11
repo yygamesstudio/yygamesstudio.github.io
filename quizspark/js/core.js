@@ -5,10 +5,17 @@ const STR = {
   en: {
     appName: "QuizSpark", tagline: "Play. Learn. Rise.", studio: "yygamesstudio", presents: "presents",
     play: "Play", weekly: "Weekly", ranks: "Ranks", apps: "Apps", me: "Me",
-    chooseCat: "Choose a category", lv1: "Easiest", lv2: "Very easy", lv3: "Easy", lv4: "Hard", lv5: "Very hard", lv6: "Super hard", lv7: "God level", question: "Question", of: "of", correct: "Correct!", wrong: "Not quite", timeup: "Time's up!", next: "Next", continue: "Continue",
+    chooseCat: "Choose a category", lv1: "Class 5", lv2: "Class 6–8", lv3: "Class 9–10", lv4: "Class 11–12", lv5: "Bank & SSC", lv6: "UPSC", lv7: "NET & PhD", question: "Question", of: "of", correct: "Correct!", wrong: "Not quite", timeup: "Time's up!", next: "Next", continue: "Continue",
     rightAnswer: "Right answer", streak: "Streak", xp: "XP", jump: "Go to question", jumpHint: "Enter a question number", go: "Go", cancel: "Cancel", done: "Done",
     allDone: "You have finished every question in this category!", restart: "Start again from Q1", back: "Back", ok: "OK", yes: "Yes", no: "No",
     cat_gk: "General Knowledge", cat_science: "Science", cat_maths: "Maths", cat_technology: "Technology", cat_history: "History", cat_aptitude: "Aptitude",
+    cat_geography: "Geography", cat_polity: "Polity", cat_economy: "Economy & Banking", cat_english: "English", cat_research: "Research & Teaching",
+    desc_geography: "Rivers, dams, parks, maps and the Earth.", desc_polity: "Constitution, Parliament, rights and courts.", desc_economy: "Money, banks, budget and the RBI.",
+    desc_english: "Words, idioms, spelling and grammar for exams.", desc_research: "UGC-NET Paper 1: research, teaching and data.",
+    skill: "Your level", skillHint: "Reach a step: answer 10 there with 60% right.", levels: "Level in each subject", notYet: "Not started", forYou: "For you",
+    goal: "My goal", chooseGoal: "What are you preparing for?", goalHelp: "We will put your subjects first and start new subjects at the right level. You can change it any time.", changeGoal: "Change goal",
+    goal_school5: "School · Class 5–8", goal_school9: "School · Class 9–12", goal_bank: "Bank, SSC, Railway", goal_upsc: "UPSC, State PSC", goal_net: "College, NET, PhD", goal_fun: "Just for fun",
+    startStep: "Or start from a level", title0: "Beginner", title1: "Class 5 Champ", title2: "Middle School Master", title3: "Board Exam Ready", title4: "Senior Secondary Star", title5: "Bank & SSC Ready", title6: "UPSC Ready", title7: "Scholar", levelUp: "Level up!",
     desc_gk: "India's states, symbols, sports, festivals and more.", desc_science: "From atoms to planets, the way things work.", desc_maths: "Numbers, shapes and quick thinking.",
     desc_technology: "Computers, internet safety, ISRO and Digital India.", desc_history: "India's kings, heroes and freedom struggle.", desc_aptitude: "Puzzles, series and reasoning.",
     solved: "answered", accuracy: "accuracy",
@@ -26,16 +33,23 @@ const STR = {
     settings: "Settings", language: "Language", sound: "Sound", vibration: "Vibration", on: "On", off: "Off", server: "Server address", serverHint: "Leaderboards need the yygamesstudio server.", save: "Save",
     reset: "Reset progress", resetTitle: "Reset progress?", resetMsg: "This erases your XP, rank, badges and question progress on this phone. Your name, photo and settings stay.", erase: "Erase",
     quitTitle: "Leave this question set?", stay: "Stay", leave: "Leave", exit: "Exit",
-    online: "Online", connecting: "Connecting...", version: "v2.3 - Works offline; online features use the yygamesstudio server",
+    online: "Online", connecting: "Connecting...", version: "v3.0 - Works offline; online features use the yygamesstudio server",
     loadFail: "Could not load these questions.", sync: "Synced", lang_en: "English", lang_hi: "हिन्दी", chooseLang: "Choose your language", changeLater: "You can change this anytime in Settings.", skipIntro: "Tap to skip"
   },
   hi: {
     appName: "क्विज़स्पार्क", tagline: "खेलो। सीखो। आगे बढ़ो।", studio: "yygamesstudio", presents: "प्रस्तुत करता है",
     play: "खेलें", weekly: "साप्ताहिक", ranks: "रैंक", apps: "ऐप्स", me: "मेरा",
-    chooseCat: "श्रेणी चुनें", lv1: "सबसे आसान", lv2: "बहुत आसान", lv3: "आसान", lv4: "कठिन", lv5: "बहुत कठिन", lv6: "अति कठिन", lv7: "गॉड लेवल", question: "प्रश्न", of: "/", correct: "सही!", wrong: "गलत", timeup: "समय समाप्त!", next: "आगे", continue: "जारी रखें",
+    chooseCat: "श्रेणी चुनें", lv1: "कक्षा 5", lv2: "कक्षा 6–8", lv3: "कक्षा 9–10", lv4: "कक्षा 11–12", lv5: "बैंक व SSC", lv6: "UPSC", lv7: "NET व PhD", question: "प्रश्न", of: "/", correct: "सही!", wrong: "गलत", timeup: "समय समाप्त!", next: "आगे", continue: "जारी रखें",
     rightAnswer: "सही उत्तर", streak: "लगातार", xp: "XP", jump: "प्रश्न पर जाएँ", jumpHint: "प्रश्न संख्या लिखें", go: "जाएँ", cancel: "रद्द करें", done: "पूरा",
     allDone: "आपने इस श्रेणी के सभी प्रश्न पूरे कर लिए हैं!", restart: "प्रश्न 1 से फिर शुरू करें", back: "वापस", ok: "ठीक है", yes: "हाँ", no: "नहीं",
     cat_gk: "सामान्य ज्ञान", cat_science: "विज्ञान", cat_maths: "गणित", cat_technology: "प्रौद्योगिकी", cat_history: "इतिहास", cat_aptitude: "अभिक्षमता",
+    cat_geography: "भूगोल", cat_polity: "राजव्यवस्था", cat_economy: "अर्थव्यवस्था व बैंकिंग", cat_english: "अंग्रेज़ी", cat_research: "शोध व शिक्षण",
+    desc_geography: "नदियाँ, बाँध, उद्यान, नक्शे और पृथ्वी।", desc_polity: "संविधान, संसद, अधिकार और न्यायालय।", desc_economy: "पैसा, बैंक, बजट और आरबीआई।",
+    desc_english: "परीक्षाओं के लिए शब्द, मुहावरे, स्पेलिंग और व्याकरण।", desc_research: "UGC-NET पेपर 1: शोध, शिक्षण और आँकड़े।",
+    skill: "आपका स्तर", skillHint: "किसी स्तर तक पहुँचें: वहाँ 10 प्रश्न 60% सही करें।", levels: "हर विषय में स्तर", notYet: "शुरू नहीं", forYou: "आपके लिए",
+    goal: "मेरा लक्ष्य", chooseGoal: "आप किसकी तैयारी कर रहे हैं?", goalHelp: "हम आपके विषय पहले दिखाएँगे और नए विषय सही स्तर से शुरू करेंगे। इसे कभी भी बदल सकते हैं।", changeGoal: "लक्ष्य बदलें",
+    goal_school5: "स्कूल · कक्षा 5–8", goal_school9: "स्कूल · कक्षा 9–12", goal_bank: "बैंक, SSC, रेलवे", goal_upsc: "UPSC, राज्य PSC", goal_net: "कॉलेज, NET, PhD", goal_fun: "बस मज़े के लिए",
+    startStep: "या किसी स्तर से शुरू करें", title0: "शुरुआती", title1: "कक्षा 5 चैंपियन", title2: "मिडिल स्कूल मास्टर", title3: "बोर्ड परीक्षा तैयार", title4: "सीनियर सेकेंडरी स्टार", title5: "बैंक व SSC तैयार", title6: "UPSC तैयार", title7: "विद्वान", levelUp: "स्तर बढ़ा!",
     desc_gk: "भारत के राज्य, प्रतीक, खेल, त्योहार और बहुत कुछ।", desc_science: "परमाणु से ग्रहों तक, चीज़ें कैसे काम करती हैं।", desc_maths: "संख्याएँ, आकृतियाँ और तेज़ सोच।",
     desc_technology: "कंप्यूटर, इंटरनेट सुरक्षा, इसरो और डिजिटल इंडिया।", desc_history: "भारत के राजा, वीर और स्वतंत्रता संग्राम।", desc_aptitude: "पहेलियाँ, श्रेणियाँ और तर्क।",
     solved: "हल किए", accuracy: "सटीकता",
@@ -53,7 +67,7 @@ const STR = {
     settings: "सेटिंग्स", language: "भाषा", sound: "ध्वनि", vibration: "कंपन", on: "चालू", off: "बंद", server: "सर्वर पता", serverHint: "लीडरबोर्ड के लिए yygamesstudio सर्वर चाहिए।", save: "सहेजें",
     reset: "प्रगति रीसेट करें", resetTitle: "प्रगति रीसेट करें?", resetMsg: "इस फ़ोन पर आपका XP, रैंक, बैज और प्रश्न-प्रगति मिट जाएगी। नाम, फ़ोटो और सेटिंग्स बनी रहेंगी।", erase: "मिटाएँ",
     quitTitle: "इस प्रश्न-सेट से बाहर जाएँ?", stay: "रुकें", leave: "बाहर जाएँ", exit: "बाहर निकलें",
-    online: "ऑनलाइन", connecting: "जुड़ रहा है...", version: "v2.3 - ऑफ़लाइन चलता है; ऑनलाइन सुविधाएँ yygamesstudio सर्वर से",
+    online: "ऑनलाइन", connecting: "जुड़ रहा है...", version: "v3.0 - ऑफ़लाइन चलता है; ऑनलाइन सुविधाएँ yygamesstudio सर्वर से",
     loadFail: "प्रश्न लोड नहीं हो सके।", sync: "सिंक हुआ", lang_en: "English", lang_hi: "हिन्दी", chooseLang: "अपनी भाषा चुनें", changeLater: "आप इसे कभी भी सेटिंग्स में बदल सकते हैं।", skipIntro: "छोड़ने के लिए टैप करें"
   }
 };
@@ -69,15 +83,41 @@ const I18N = {
 };
 const t = (k, v) => I18N.t(k, v);
 
-/* ---------------- Categories (same six as the reference web quiz) ---------------- */
+/* ---------------- Categories ---------------- */
 const CATS = [
   { id: "gk", icon: "🌍", c1: "#FF8A3D", c2: "#FF3D6E" },
   { id: "science", icon: "🔬", c1: "#12D8B0", c2: "#0A8F9E" },
   { id: "maths", icon: "➗", c1: "#4FA3FF", c2: "#3B3BE0" },
   { id: "technology", icon: "💻", c1: "#9B6CFF", c2: "#5B2EFF" },
   { id: "history", icon: "🏛️", c1: "#FFC93C", c2: "#FF8A00" },
-  { id: "aptitude", icon: "🧩", c1: "#FF5CA8", c2: "#C2189B" }
+  { id: "aptitude", icon: "🧩", c1: "#FF5CA8", c2: "#C2189B" },
+  { id: "geography", icon: "🗺️", c1: "#7BD957", c2: "#1F9D55" },
+  { id: "polity", icon: "⚖️", c1: "#6C8CFF", c2: "#2A3A9E" },
+  { id: "economy", icon: "💰", c1: "#2BD9A0", c2: "#0B7A5A" },
+  { id: "english", icon: "📖", c1: "#FF7B7B", c2: "#C92A4A" },
+  { id: "research", icon: "🎓", c1: "#4DD0E1", c2: "#1B5E8C" }
 ];
+
+/* ---------------- Skill levels: one ladder from Class 5 to NET & PhD ---------------- */
+const STEPS = 7;
+/* a step counts as reached after 10 answers there with at least 60% right */
+function skillOf(d, cat) { const L = (d.lvl || {})[cat] || []; let s = 0; for (let i = 0; i < STEPS; i++) { const x = L[i]; if (x && x[0] >= 10 && x[1] / x[0] >= 0.6) s = i + 1; } return s; }
+/* overall title: the best step reached in at least two subjects (or the one subject played) */
+function overallSkill(d) {
+  const played = CATS.filter(c => ((d.lvl || {})[c.id] || []).some(x => x && x[0])), s = CATS.map(c => skillOf(d, c.id)).sort((a, b) => b - a);
+  return played.length <= 1 ? s[0] : s[1];
+}
+const SKILL_COLORS = [["#B9B5D3", "#8E89B5"], ["#7EE8A2", "#1FAF63"], ["#8BD3FF", "#3B8CFF"], ["#12D8B0", "#0A8F9E"], ["#FFC93C", "#FF8A00"], ["#FF9E7A", "#FF3D6E"], ["#C7A6FF", "#6A35E8"], ["#FFE066", "#B8860B"]];
+/* goals: subjects shown first, and the level new subjects start from */
+const GOALS = [
+  { id: "school5", start: 1, cats: ["gk", "maths", "science", "english", "geography", "history"] },
+  { id: "school9", start: 3, cats: ["science", "maths", "english", "history", "geography", "polity"] },
+  { id: "bank", start: 4, cats: ["aptitude", "maths", "english", "economy", "gk", "technology"] },
+  { id: "upsc", start: 5, cats: ["polity", "history", "geography", "economy", "science", "aptitude"] },
+  { id: "net", start: 5, cats: ["research", "aptitude", "english", "technology", "economy"] },
+  { id: "fun", start: 1, cats: [] }
+];
+const goalOf = d => GOALS.find(g => g.id === d.goal) || null;
 
 /* ---------------- Knowledge ranks (XP ladder, "Knowledge Academy") ---------------- */
 const RANKS = [
@@ -122,6 +162,18 @@ const BADGES = [
   { id: "technology", e: "💻", c: ["#9B6CFF", "#5B2EFF"], en: "Tech Wizard", hi: "टेक जादूगर", d_en: "50 correct in Technology", d_hi: "प्रौद्योगिकी में 50 सही", f: s => (s.cat.technology || 0) >= 50 },
   { id: "history", e: "🏛️", c: ["#FFC93C", "#FF8A00"], en: "Time Traveller", hi: "समय यात्री", d_en: "50 correct in History", d_hi: "इतिहास में 50 सही", f: s => (s.cat.history || 0) >= 50 },
   { id: "aptitude", e: "🧩", c: ["#FF5CA8", "#C2189B"], en: "Puzzle Master", hi: "पहेली उस्ताद", d_en: "50 correct in Aptitude", d_hi: "अभिक्षमता में 50 सही", f: s => (s.cat.aptitude || 0) >= 50 },
+  { id: "geography", e: "🗺️", c: ["#7BD957", "#1F9D55"], en: "Map Master", hi: "नक्शा उस्ताद", d_en: "50 correct in Geography", d_hi: "भूगोल में 50 सही", f: s => (s.cat.geography || 0) >= 50 },
+  { id: "polity", e: "⚖️", c: ["#6C8CFF", "#2A3A9E"], en: "Constitution Champ", hi: "संविधान चैंपियन", d_en: "50 correct in Polity", d_hi: "राजव्यवस्था में 50 सही", f: s => (s.cat.polity || 0) >= 50 },
+  { id: "economy", e: "💰", c: ["#2BD9A0", "#0B7A5A"], en: "Banking Pro", hi: "बैंकिंग प्रो", d_en: "50 correct in Economy & Banking", d_hi: "अर्थव्यवस्था व बैंकिंग में 50 सही", f: s => (s.cat.economy || 0) >= 50 },
+  { id: "english", e: "📖", c: ["#FF7B7B", "#C92A4A"], en: "Word Smith", hi: "शब्दों का जादूगर", d_en: "50 correct in English", d_hi: "अंग्रेज़ी में 50 सही", f: s => (s.cat.english || 0) >= 50 },
+  { id: "research", e: "🎓", c: ["#4DD0E1", "#1B5E8C"], en: "Research Scholar", hi: "शोधार्थी", d_en: "50 correct in Research & Teaching", d_hi: "शोध व शिक्षण में 50 सही", f: s => (s.cat.research || 0) >= 50 },
+  { id: "board", e: "📝", c: ["#12D8B0", "#0A8F9E"], en: "Board Ready", hi: "बोर्ड तैयार", d_en: "Reach the Class 9–10 level in any subject", d_hi: "किसी भी विषय में कक्षा 9–10 स्तर तक पहुँचें", f: s => s.skillMax >= 3 },
+  { id: "exam", e: "🏅", c: ["#FF9E7A", "#FF3D6E"], en: "Exam Ready", hi: "परीक्षा तैयार", d_en: "Reach the Bank & SSC level in any subject", d_hi: "किसी भी विषय में बैंक व SSC स्तर तक पहुँचें", f: s => s.skillMax >= 5 },
+  { id: "upscready", e: "👑", c: ["#C7A6FF", "#6A35E8"], en: "UPSC Ready", hi: "UPSC तैयार", d_en: "Reach the UPSC level in Polity, History, Geography and Economy", d_hi: "राजव्यवस्था, इतिहास, भूगोल और अर्थव्यवस्था में UPSC स्तर तक पहुँचें", f: s => ["polity", "history", "geography", "economy"].every(c => (s.skill[c] || 0) >= 6) },
+  { id: "scholar", e: "🦉", c: ["#FFE066", "#B8860B"], en: "Scholar", hi: "विद्वान", d_en: "Reach the NET & PhD level in any subject", d_hi: "किसी भी विषय में NET व PhD स्तर तक पहुँचें", f: s => s.skillMax >= 7 },
+  { id: "sharp", e: "🎯", c: ["#FFB36B", "#D6204A"], en: "Sharp Shooter", hi: "अचूक निशाना", d_en: "90% right over at least 200 answers", d_hi: "कम से कम 200 उत्तरों में 90% सही", f: s => s.answered >= 200 && s.correct / s.answered >= 0.9 },
+  { id: "legend", e: "🔱", c: ["#8BE0FF", "#2B3A9E"], en: "Legend", hi: "दिग्गज", d_en: "25 correct at the NET & PhD level", d_hi: "NET व PhD स्तर पर 25 सही", f: s => s.l7 >= 25 },
+  { id: "goalset", e: "💡", c: ["#FFE45E", "#FF9F00"], en: "Goal Setter", hi: "लक्ष्य तय", d_en: "Choose your goal", d_hi: "अपना लक्ष्य चुनें", f: s => s.goal },
   { id: "all", e: "🌈", c: ["#FF7AB8", "#7A5CFF"], en: "All-Rounder", hi: "हरफ़नमौला", d_en: "At least 20 correct in every category", d_hi: "हर श्रेणी में कम से कम 20 सही", f: s => CATS.every(c => (s.cat[c.id] || 0) >= 20) },
   { id: "weekly", e: "📅", c: ["#6FF2D1", "#0FA3A3"], en: "Weekly Warrior", hi: "साप्ताहिक योद्धा", d_en: "Complete a weekly challenge", d_hi: "एक साप्ताहिक चुनौती पूरी करें", f: s => s.weeklyDone >= 1 },
   { id: "wk2", e: "🗞️", c: ["#8BE0FF", "#2478E0"], en: "News Regular", hi: "नियमित पाठक", d_en: "Weekly challenge 2 weeks in a row", d_hi: "लगातार 2 सप्ताह साप्ताहिक चुनौती", f: s => s.weekStreak >= 2 },
@@ -163,7 +215,7 @@ const Store = {
   data: null,
   fresh() {
     return { offline: false, lang: null, reminder: false, reports: false, bigText: false, daily: null, sound: true, music: false, volume: 0.7, lastSeen: 0, vibration: true, server: DEFAULT_SERVER, name: "", country: "", avatar: "", xp: 0, correct: 0, wrong: 0, bestStreak: 0,
-      prog: {}, cat: {}, week: { id: "", xp: 0 }, weekly: {}, badges: {}, net: { id: "", token: "", code: "" }, friends: 0, introSeen: false };
+      prog: {}, cat: {}, lvl: {}, goal: "", week: { id: "", xp: 0 }, weekly: {}, badges: {}, net: { id: "", token: "", code: "" }, friends: 0, introSeen: false };
   },
   load() {
     try { this.data = Object.assign(this.fresh(), JSON.parse(localStorage.getItem(this.KEY) || "{}")); } catch (e) { this.data = this.fresh(); }
@@ -175,8 +227,10 @@ const Store = {
     return this.data;
   },
   save() { try { localStorage.setItem(this.KEY, JSON.stringify(this.data)); } catch (e) { console.warn("save failed", e); } },
-  resetProgress() { const d = this.data; Object.assign(d, { xp: 0, correct: 0, wrong: 0, bestStreak: 0, prog: {}, cat: {}, week: { id: weekId(), xp: 0 }, badges: {}, daily: null }); this.save(); },
-  stats() { const d = this.data; return { correct: d.correct, bestStreak: d.bestStreak, cat: d.cat, weeklyDone: Object.keys(d.weekly).length, weekStreak: Daily.weekStreak(Object.keys(d.weekly), weekId()), photo: !!d.avatar, country: !!d.country, friends: d.friends, rank: rankIndex(d.xp) }; },
+  resetProgress() { const d = this.data; Object.assign(d, { xp: 0, correct: 0, wrong: 0, bestStreak: 0, prog: {}, cat: {}, lvl: {}, week: { id: weekId(), xp: 0 }, badges: {}, daily: null }); this.save(); },
+  stats() { const d = this.data; return { correct: d.correct, bestStreak: d.bestStreak, cat: d.cat, weeklyDone: Object.keys(d.weekly).length, weekStreak: Daily.weekStreak(Object.keys(d.weekly), weekId()), photo: !!d.avatar, country: !!d.country, friends: d.friends, rank: rankIndex(d.xp),
+    skill: Object.fromEntries(CATS.map(c => [c.id, skillOf(d, c.id)])), skillMax: Math.max(0, ...CATS.map(c => skillOf(d, c.id))), answered: d.correct + d.wrong,
+    l7: CATS.reduce((n, c) => n + ((((d.lvl || {})[c.id] || [])[6] || [0, 0])[1]), 0), goal: !!d.goal }; },
   /* returns list of newly unlocked badge ids */
   checkBadges() {
     const s = this.stats(), out = [];
@@ -205,6 +259,8 @@ const Questions = {
   count(cat) { return this.index ? (this.index[I18N.lang] || this.index.en)[cat] : 0; },
   list(cat) { return this.cache[I18N.lang + "/" + cat] || []; },
   /* the next question at or after pointer n (straight line 1..N). Call ensure(cat) first. */
+  /* pointer of the first question at or above a level */
+  firstAt(cat, lvl) { const q = this.list(cat).find(x => x.d >= lvl); return q ? q.n : 1; },
   at(cat, ptr) { const l = this.list(cat); const i = l.findIndex(q => q.n >= ptr); return i < 0 ? null : { q: l[i], pos: i + 1, total: l.length }; }
 };
 

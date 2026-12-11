@@ -2,7 +2,7 @@
 (function () {
   const $app = document.getElementById("app");
   const TABS = ["home", "weekly", "ranks", "apps", "me"];
-  const APP_VERSION = "2.3";
+  const APP_VERSION = "3.0";
   const TIME = 20;                       // default seconds; each question may carry its own (q.t)
   const limitOf = () => (current === "game" && game && game.item.q.t) || TIME;
   let current = "home", modalEl = null, timer = null, lastTick = 0, paused = false, game = null, wk = null, lb = { scope: "global", period: "weekly" };
@@ -189,13 +189,15 @@
       h("p", { class: "bubble" }, h("b", {}, `${t(part)}, ${d.name || t("friend")}!`), h("span", {}, helloLine.text)));
   }
   function rHome() {
-    const d = D();
-    const cards = CATS.map(c => {
+    const d = D(), gl = goalOf(d), mine = gl ? gl.cats : [];
+    if (!d.goal && !d.goalAsked) { d.goalAsked = true; Store.save(); setTimeout(() => { if (current === "home" && !modalEl) goalDialog(); }, 600); }
+    const order = [...CATS].sort((a, b) => (mine.includes(a.id) ? mine.indexOf(a.id) : 99) - (mine.includes(b.id) ? mine.indexOf(b.id) : 99));
+    const cards = order.map(c => {
       const total = Questions.count(c.id), pos = Math.min(d.prog[c.id] || 1, total);
       const done = Math.min(total, (d.prog[c.id] || 1) - 1), pct = total ? Math.round(done / total * 100) : 0;
       return h("div", { class: "cat pat-" + c.id, style: grad(c.c1, c.c2) },
         h("button", { type: "button", class: "cat-main", onclick: tap(() => startCat(c.id)), "aria-label": catName(c.id) },
-          h("span", { class: "cat-art", html: iconSvg("cat_" + c.id, 108) }), h("span", { class: "cat-ic" }, ic("cat_" + c.id, 28)), h("span", { class: "cat-n" }, catName(c.id)), h("span", { class: "cat-d" }, t("desc_" + c.id)),
+          h("span", { class: "cat-art", html: iconSvg("cat_" + c.id, 108) }), h("span", { class: "cat-ic" }, ic("cat_" + c.id, 28)), h("span", { class: "cat-n" }, catName(c.id)), mine.includes(c.id) ? h("span", { class: "cat-tag" }, t("forYou")) : null, h("span", { class: "cat-d" }, t("desc_" + c.id)),
           h("span", { class: "bar light" }, h("i", { style: `width:${pct}%` })),
           h("span", { class: "cat-p" }, total ? `${t("question")} ${Math.min(pos, total)} ${t("of")} ${total.toLocaleString()}` : "...")),
         h("button", { type: "button", class: "cat-jump", "aria-label": t("jump"), onclick: tap(() => jumpDialog(c.id)) }, "#"));
@@ -204,18 +206,44 @@
       h("header", { class: "home-head" },
         h("button", { type: "button", class: "who", onclick: tap(() => go("me")) }, avatarEl(d.avatar, d.name, 46, true), h("span", { class: "who-t" }, h("b", {}, d.name || t("appName")), h("small", {}, rankName(RANKS[rankIndex(d.xp)])))),
         h("button", { type: "button", class: "icon-btn", "aria-label": t("settings"), onclick: tap(() => go("settings")) }, ic("gear"))),
-      greeting(), guest() ? btn("🏆 " + t("joinCta"), "btn-primary join", () => go("me")) : null, rankCard(), dailyCard(), h("h2", { class: "sec" }, t("chooseCat")), h("div", { class: "cats" }, cards));
+      greeting(), guest() ? btn("🏆 " + t("joinCta"), "btn-primary join", () => go("me")) : null, rankCard(), skillCard(), dailyCard(), h("h2", { class: "sec" }, t("chooseCat")), h("div", { class: "cats" }, cards));
   }
   function jumpDialog(cat) {
     const total = Questions.count(cat); const inp = h("input", { type: "number", inputmode: "numeric", min: 1, max: total, placeholder: "1 - " + total, class: "field" });
+    const steps = h("div", { class: "steps" }, Array.from({ length: STEPS }, (_, i) => i + 1).map(L => h("button", { type: "button", class: "step-b", style: grad(SKILL_COLORS[L][0], SKILL_COLORS[L][1]), onclick: tap(async () => {
+      try { await Questions.ensure(cat); } catch (e) { toast(t("loadFail")); return; }
+      closeModal(); D().prog[cat] = Questions.firstAt(cat, L); Store.save(); startCat(cat); }) }, t("lv" + L))));
     modal([h("h2", {}, catName(cat)), h("p", { class: "muted" }, t("jumpHint") + " (1 - " + total.toLocaleString() + ")"), inp,
-      h("div", { class: "row-btns" }, btn(t("cancel"), "btn-ghost", closeModal), btn(t("go"), "btn-primary", () => { const n = Math.max(1, Math.min(total, parseInt(inp.value || "1", 10) || 1)); closeModal(); D().prog[cat] = n; Store.save(); startCat(cat); }))]);
+      h("div", { class: "row-btns" }, btn(t("cancel"), "btn-ghost", closeModal), btn(t("go"), "btn-primary", () => { const n = Math.max(1, Math.min(total, parseInt(inp.value || "1", 10) || 1)); closeModal(); D().prog[cat] = n; Store.save(); startCat(cat); })),
+      h("p", { class: "muted small" }, t("startStep")), steps]);
     setTimeout(() => inp.focus(), 50);
   }
 
   /* ---------- game: straight line Q1..QN per category ---------- */
+  function skillCard() {
+    const d = D(), k = overallSkill(d), gl = goalOf(d), c = SKILL_COLORS[k];
+    return h("button", { type: "button", class: "skill-card", onclick: tap(skillDialog) },
+      h("span", { class: "skill-ic", style: grad(c[0], c[1]) }, String(k)),
+      h("span", { class: "grow" }, h("small", {}, t("skill")), h("b", {}, t("title" + k)), h("small", {}, gl ? t("goal") + ": " + t("goal_" + gl.id) : t("chooseGoal"))),
+      ic("chevron", 18));
+  }
+  function skillDialog() {
+    const d = D();
+    modal([h("h2", {}, t("levels")), h("p", { class: "muted small" }, t("skillHint")),
+      h("div", { class: "cat-stats" }, CATS.map(c => { const k = skillOf(d, c.id), played = ((d.lvl || {})[c.id] || []).some(x => x && x[0]);
+        return h("div", { class: "csr" }, h("span", { class: "csr-n", style: `color:${c.c2}` }, ic("cat_" + c.id, 20), h("span", {}, catName(c.id))), h("b", { class: "lvl-t" }, k ? t("lv" + k) : played ? t("title0") : t("notYet"))); })),
+      h("div", { class: "row-btns" }, btn(t("changeGoal"), "btn-ghost", () => { closeModal(); goalDialog(); }), btn(t("ok"), "btn-primary", closeModal))]);
+  }
+  function goalDialog() {
+    const d = D();
+    modal([h("h2", {}, t("chooseGoal")), h("p", { class: "muted small" }, t("goalHelp")),
+      h("div", { class: "goals" }, GOALS.map(g => h("button", { type: "button", class: "goal-b" + (d.goal === g.id ? " on" : ""), onclick: tap(() => {
+        D().goal = g.id; Store.save(); closeModal(); Store.checkBadges().forEach(id => pendingCele.push({ badge: id })); Net.syncSoon(); render(); celebrate(); }) }, t("goal_" + g.id)))),
+      btn(t("cancel"), "btn-ghost btn-sm", closeModal)]);
+  }
   async function startCat(cat) {
     try { await Questions.ensure(cat); } catch (e) { console.error(e); toast(t("loadFail")); return; }
+    const gl = goalOf(D()); if (!D().prog[cat] && gl && gl.start > 1) { D().prog[cat] = Questions.firstAt(cat, gl.start); Store.save(); }
     const cur = Questions.at(cat, D().prog[cat] || 1);
     if (!cur) { confirmBox(catName(cat), t("allDone"), t("restart"), () => { D().prog[cat] = 1; Store.save(); startCat(cat); }, t("back")); return; }
     game = { cat, item: cur, answered: null, spent: 0, streak: 0, session: 0, hidden: [] };
@@ -324,7 +352,7 @@
   function onAnswer(choice) {
     const g = game; if (!g || g.answered) return; stopTimer();
     const q = g.item.q, d = D(), right = choice === q.a, frac = Math.min(1, g.spent / (q.t || TIME));
-    const before = rankIndex(d.xp); let points = 0;
+    const before = rankIndex(d.xp), skBefore = g.practice ? 0 : skillOf(d, g.cat); let points = 0;
     if (g.practice) {                                     // practice: no XP, a right answer clears the mistake
       if (right) { g.streak++; Daily.clearMistake(d, q.k); Sfx.play("correct"); Sfx.vibe(15); } else { g.streak = 0; Sfx.play("wrong"); Sfx.vibe([30, 40, 30]); }
       g.answered = { choice, right, points: 0, timeout: choice === -1, line: right ? pickLine("praise") : pickLine("comfort") };
@@ -337,6 +365,9 @@
       if (Daily.recordCorrect(d)) pendingCele.push({ goal: true });
     } else { g.streak = 0; d.wrong++; Daily.addMistake(d, q); Sfx.play("wrong"); Sfx.vibe([30, 40, 30]); }
     d.prog[g.cat] = q.n + 1;
+    if (!d.lvl) d.lvl = {}; const L = d.lvl[g.cat] || (d.lvl[g.cat] = []), li = Math.max(1, Math.min(STEPS, q.d || 1)) - 1;
+    L[li] = [((L[li] || [])[0] || 0) + 1, ((L[li] || [])[1] || 0) + (right ? 1 : 0)];
+    const skAfter = skillOf(d, g.cat); if (skAfter > skBefore) pendingCele.push({ skill: g.cat, lvl: skAfter });
     const timeout = choice === -1;
     const line = right ? (g.streak >= 3 ? t("streakMsg", { n: g.streak }) : pickLine("praise")) : timeout ? t("slow") : pickLine("comfort");
     g.answered = { choice, right, points, timeout, line };
@@ -364,6 +395,7 @@
   function celebrate() {
     if (!pendingCele.length || modalEl) return; const c = pendingCele.shift(); confetti(70); Sfx.play("win"); Sfx.vibe([20, 30, 20, 30, 60]);
     if (c.goal) { modal([spark("cheer", 120), h("h2", {}, t("goalCele")), h("h1", { class: "big" }, t("streakDays", { n: Daily.streak(D()) })), btn(t("openChest"), "btn-primary btn-big", () => { closeModal(); pendingCele = []; stopTimer(); game = null; go("daily"); }), btn(t("continue"), "btn-ghost btn-big", () => { closeModal(); celebrate(); })], { sticky: true }); return; }
+    if (c.skill) { const k = SKILL_COLORS[c.lvl]; modal([h("div", { class: "cele", style: grad(k[0], k[1]) }, h("div", { class: "cele-ic", html: iconSvg("cat_" + c.skill, 64) })), h("h2", {}, t("levelUp")), h("p", {}, catName(c.skill)), h("h1", { class: "big" }, t("lv" + c.lvl)), btn(t("continue"), "btn-primary btn-big", () => { closeModal(); celebrate(); })], { sticky: true }); return; }
     if (c.rank != null) { const r = RANKS[c.rank]; modal([h("div", { class: "cele", style: grad(r.c[0], r.c[1]) }, h("div", { class: "cele-ic", html: glyphSvg(RANK_ART[c.rank], 64) })), h("h2", {}, t("rankUp")), h("p", {}, t("youAre")), h("h1", { class: "big" }, rankName(r)), btn(t("continue"), "btn-primary btn-big", () => { closeModal(); celebrate(); })], { sticky: true }); }
     else { const b = BADGES.find(x => x.id === c.badge); modal([h("div", { class: "cele-badge", html: badgeSvg(b, 128) }), h("h2", {}, t("newBadge")), h("h1", { class: "big" }, b[I18N.lang] || b.en), h("p", { class: "muted" }, b["d_" + I18N.lang]), btn(t("continue"), "btn-primary btn-big", () => { closeModal(); celebrate(); })], { sticky: true }); }
   }
@@ -599,7 +631,7 @@
         h("div", { class: "me-f" }, nameIn, h("button", { type: "button", class: "country", onclick: tap(countryPicker) }, h("span", { class: "flag" }, flag(d.country)), h("span", {}, d.country ? countryName(d.country) : t("nationality") + ": " + t("noCountry"))))),
       rankCard(), codeCard(),
       h("h2", { class: "sec" }, t("stats")), h("div", { class: "stats" }, [[d.correct.toLocaleString(), t("totalCorrect")], [acc + "%", t("accuracy")], [d.bestStreak, t("bestStreak")], [d.week.xp.toLocaleString(), t("weekly") + " XP"]].map(([v, l]) => h("div", { class: "stat-card" }, h("b", {}, v), h("small", {}, l)))),
-      h("div", { class: "cat-stats" }, CATS.map(c => h("div", { class: "csr" }, h("span", { class: "csr-n", style: `color:${c.c2}` }, ic("cat_" + c.id, 20), h("span", {}, catName(c.id))), h("b", {}, (d.cat[c.id] || 0).toLocaleString())))),
+      h("div", { class: "cat-stats" }, CATS.map(c => h("div", { class: "csr" }, h("span", { class: "csr-n", style: `color:${c.c2}` }, ic("cat_" + c.id, 20), h("span", {}, catName(c.id))), h("span", { class: "csr-r" }, skillOf(d, c.id) ? h("small", { class: "lvl-t" }, t("lv" + skillOf(d, c.id))) : null, h("b", {}, (d.cat[c.id] || 0).toLocaleString()))))),
       h("h2", { class: "sec" }, t("badges") + " · " + t("unlocked", { n: got, t: BADGES.length })),
       h("div", { class: "badges" }, BADGES.map(b => { const on = !!d.badges[b.id]; return h("button", { type: "button", class: "bd" + (on ? " on" : ""), onclick: tap(() => modal([h("div", { class: "cele-badge", html: badgeSvg(b, 120, !on) }), h("h2", {}, b[I18N.lang] || b.en), h("p", { class: "muted" }, b["d_" + I18N.lang]), btn(t("ok"), "btn-primary", closeModal)])) }, h("span", { html: badgeSvg(b, 64, !on) }), h("small", {}, b[I18N.lang] || b.en)); })));
   }
@@ -637,6 +669,7 @@
     const tog = key => h("button", { type: "button", class: "tog" + (d[key] ? " on" : ""), "aria-pressed": String(!!d[key]), onclick: e => { d[key] = !d[key]; Store.save(); const b = e.currentTarget; b.classList.toggle("on", d[key]); b.setAttribute("aria-pressed", String(!!d[key])); b.textContent = d[key] ? t("on") : t("off"); Music.sync(); } }, d[key] ? t("on") : t("off"));
     return h("main", { class: "screen" }, h("header", { class: "topbar" }, h("button", { type: "button", class: "icon-btn", "aria-label": t("back"), onclick: tap(onBack) }, ic("back")), h("h1", {}, t("settings")), h("span", { class: "spacer" })),
       h("div", { class: "card" }, h("h3", {}, t("language")), h("div", { class: "seg" }, I18N.langs.map(l => h("button", { type: "button", class: l.code === I18N.lang ? "on" : "", onclick: tap(() => setLanguage(l.code)) }, l.native)))),
+      h("div", { class: "card" }, row(t("goal"), h("button", { type: "button", class: "tog on", onclick: tap(goalDialog) }, goalOf(d) ? t("goal_" + d.goal) : t("chooseGoal")))),
       h("div", { class: "card" }, row(t("sound"), tog("sound")), row(t("music"), tog("music")),
         row(t("volume"), h("input", { type: "range", class: "range", min: 0, max: 100, step: 5, value: Math.round(Sfx.level() * 100), "aria-label": t("volume"), oninput: e => { d.volume = e.target.value / 100; Store.save(); }, onchange: () => Sfx.play("correct") })),
         row(t("vibration"), tog("vibration")),

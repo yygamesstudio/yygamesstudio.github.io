@@ -38,7 +38,7 @@ const GLYPHS = {
   trident: "M12 3v18M5 4v4a7 7 0 0014 0V4M9 18h6",
   lock: "M6 11h12v10H6zM8.500 11V8a3.500 3.500 0 017 0v3M12 15v2"
 };
-const BADGE_ART = { first: "sprout", c10: "ten", c100: "shield", c500: "rocket", c1000: "gem", c5000: "trophy", s5: "flame", s10: "bolt", s25: "mountain", gk: "globe", science: "flask", maths: "divide", technology: "laptop", history: "column", aptitude: "puzzle", all: "rainbow", weekly: "calendar", wk2: "news", wk4: "signal", wk8: "satellite", photo: "camera", flag: "flag", friend: "people", teacher: "apple" };
+const BADGE_ART = { first: "sprout", c10: "ten", c100: "shield", c500: "rocket", c1000: "gem", c5000: "trophy", s5: "flame", s10: "bolt", s25: "mountain", gk: "globe", science: "flask", maths: "divide", technology: "laptop", history: "column", aptitude: "puzzle", all: "rainbow", weekly: "calendar", wk2: "news", wk4: "signal", wk8: "satellite", photo: "camera", flag: "flag", friend: "people", teacher: "apple", geography: "mountain", polity: "scroll", economy: "gem", english: "book", research: "cap", board: "news", exam: "medal", upscready: "crown", scholar: "owl", sharp: "star", legend: "trident", goalset: "lamp" };
 const RANK_ART = ["bag", "book", "sprout", "flask", "cap", "column", "telescope", "scroll", "medal", "globe", "gem", "apple", "star", "twinstar", "lamp", "shield", "crown", "owl", "trident", "rainbow"];
 
 function glyphSvg(name, size) {

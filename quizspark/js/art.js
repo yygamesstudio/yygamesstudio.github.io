@@ -20,7 +20,12 @@ const ICON_PATHS = {
   cat_maths: '<rect x="4" y="3" width="16" height="18" rx="3.500"/><path d="M8 7.500h8M8 13h2.500M9.200 11.700v2.600M13.500 13H16M8.300 16.500l2 2M10.300 16.500l-2 2M13.500 16.800H16M13.500 18.400H16"/>',
   cat_technology: '<rect x="4.500" y="5" width="15" height="10.500" rx="2"/><path d="M2.500 19h19M10 8.500 8 10.300l2 1.800M14 8.500l2 1.800-2 1.800"/>',
   cat_history: '<path d="M3.500 9 12 3.500 20.500 9zM5.500 11.500v6M10 11.500v6M14 11.500v6M18.500 11.500v6M3.500 20.500h17"/>',
-  cat_aptitude: '<path d="M10 4.500a2 2 0 0 1 4 0V6h4a1 1 0 0 1 1 1v4h-1.500a2 2 0 0 0 0 4H19v4a1 1 0 0 1-1 1h-4v-1.500a2 2 0 0 0-4 0V20H6a1 1 0 0 1-1-1v-4h1.500a2 2 0 0 0 0-4H5V7a1 1 0 0 1 1-1h4z"/>'
+  cat_aptitude: '<path d="M10 4.500a2 2 0 0 1 4 0V6h4a1 1 0 0 1 1 1v4h-1.500a2 2 0 0 0 0 4H19v4a1 1 0 0 1-1 1h-4v-1.500a2 2 0 0 0-4 0V20H6a1 1 0 0 1-1-1v-4h1.500a2 2 0 0 0 0-4H5V7a1 1 0 0 1 1-1h4z"/>',
+  cat_geography: '<path d="M3 6.5 9 4l6 2.5L21 4v13.5L15 20l-6-2.5L3 20z"/><path d="M9 4v13.5M15 6.5V20"/>',
+  cat_polity: '<path d="M12 4v16M8 20h8M5 7h14"/><path d="M5 7l-3 6h6zM19 7l-3 6h6z"/>',
+  cat_economy: '<circle cx="12" cy="12" r="9"/><path d="M8.5 7.5h7M8.5 10.5h7M10 7.5c3 0 4 1.2 4 3s-1.5 3-4 3h-1.5l5 4"/>',
+  cat_english: '<path d="M4 5.5C4 4.7 4.7 4 5.5 4H20v14H5.5A1.5 1.5 0 0 0 4 19.5z"/><path d="M4 19.5A1.5 1.5 0 0 0 5.5 21H20v-3"/><path d="M9.5 14l2.5-6 2.5 6M10.4 12h3.2"/>',
+  cat_research: '<path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2.5 9 2.5 12 0v-5M22 9v6"/>'
 };
 function iconSvg(name, size) {
   return `<svg width="${size || 24}" height="${size || 24}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICON_PATHS[name] || ""}</svg>`;
