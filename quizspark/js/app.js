@@ -2,7 +2,7 @@
 (function () {
   const $app = document.getElementById("app");
   const TABS = ["home", "weekly", "ranks", "apps", "me"];
-  const APP_VERSION = "3.0";
+  const APP_VERSION = "3.1";
   const TIME = 20;                       // default seconds; each question may carry its own (q.t)
   const limitOf = () => (current === "game" && game && game.item.q.t) || TIME;
   let current = "home", modalEl = null, timer = null, lastTick = 0, paused = false, game = null, wk = null, lb = { scope: "global", period: "weekly" };

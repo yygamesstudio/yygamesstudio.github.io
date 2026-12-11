@@ -244,8 +244,18 @@ const BANK = "v4";                              // the question set; a new one s
 const Questions = {
   index: null, cache: {},                       // cache["en/science"] = [questions]
   async init() {
-    if (!this.index) { const r = await fetch("data/" + BANK + "/index.json"); if (!r.ok) throw new Error("question index"); this.index = await r.json(); }
+    if (!this.index) { const r = await fetch("data/" + BANK + "/index.json"); if (!r.ok) throw new Error("question index"); this.index = await r.json(); this.remap(); }
     return this.index;
+  },
+  /* the bank grew: move each saved place to the same level and the same step inside that level (done once per bank rev) */
+  remap() {
+    const ix = this.index, d = Store.data; if (!ix || !ix.rev || !ix.was || !ix.now || !d || (d.bankRev || 1) >= ix.rev) return;
+    for (const c of Object.keys(d.prog || {})) {
+      const w = ix.was[c], nw = ix.now[c], p = d.prog[c]; if (!w || !nw || !p) continue;
+      let L = 6; while (L > 0 && p < w[L]) L--;
+      d.prog[c] = Math.max(1, Math.min(nw[L] + (p - w[L]), nw[L + 1]));
+    }
+    d.bankRev = ix.rev; Store.save();
   },
   /* load one category in one language, only when it is first needed */
   async ensure(cat, lang) {
