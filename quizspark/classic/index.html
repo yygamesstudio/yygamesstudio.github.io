@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>QuizSpark | Short Free Online Quizzes</title>
+  <meta name="description" content="Test and improve your knowledge with short, free quizzes in General Knowledge, Science, Maths, Technology, History and Aptitude. No sign-up needed.">
+  <link rel="icon" href="images/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- NAVIGATION -->
+  <header class="site-header">
+    <nav class="container nav" aria-label="Main">
+      <a class="brand" href="#home"><img src="images/logo.svg" alt="" width="36" height="36">QuizSpark</a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu">&#9776; Menu</button>
+      <ul id="menu" class="menu">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#categories">Categories</a></li>
+        <li><a href="#how">How It Works</a></li>
+        <li><a href="#faq">FAQ</a></li>
+        <li><a href="#contact">Contact</a></li>
+        <li><a class="btn btn-primary" href="#categories">Start a Free Quiz</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main">
+    <!-- HERO -->
+    <section id="home" class="hero">
+      <div class="container hero-grid">
+        <div>
+          <h1>Spark your brain, <span>one quiz at a time</span></h1>
+          <p class="lead">Short, free quizzes for students, job seekers and curious minds. Learn something with every answer.</p>
+          <a class="btn btn-primary btn-large" href="#categories">Start a Free Quiz</a>
+          <p class="note">No sign-up. 5 questions per quiz.</p>
+        </div>
+        <img class="hero-art" src="images/hero.svg" width="440" height="360" alt="Illustration of a quiz card with a ticked answer, a question mark and a star">
+      </div>
+    </section>
+
+    <!-- CATEGORIES (cards are created from questions.js) -->
+    <section id="categories" class="section">
+      <div class="container">
+        <h2>Choose a category</h2>
+        <p class="intro">Pick a topic and press Start. Your first question appears right away.</p>
+        <div id="category-grid" class="grid grid-3"></div>
+        <noscript><p>Please turn on JavaScript to play the quizzes.</p></noscript>
+      </div>
+    </section>
+
+    <!-- QUIZ AREA (appears after pressing Start) -->
+    <section id="quiz" class="section quiz-section" aria-label="Quiz" hidden>
+      <div class="container">
+        <div id="quiz-box" class="quiz-box"></div>
+        <p id="announcer" class="sr-only" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <!-- HOW IT WORKS -->
+    <section id="how" class="section alt">
+      <div class="container">
+        <h2>How it works</h2>
+        <ol class="grid grid-3 steps">
+          <li class="card"><h3>Choose</h3><p>Pick the category you want to practise.</p></li>
+          <li class="card"><h3>Answer</h3><p>Tap an answer and see at once if it is right, with a short explanation.</p></li>
+          <li class="card"><h3>See your score</h3><p>Get your score out of 5, then try again or switch topics.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- FEATURES -->
+    <section class="section">
+      <div class="container">
+        <h2>What you get</h2>
+        <ul class="grid grid-3 features">
+          <li class="card"><h3>Instant feedback</h3><p>Know straight away whether you got it right.</p></li>
+          <li class="card"><h3>Short explanations</h3><p>Every question teaches you why.</p></li>
+          <li class="card"><h3>Progress bar</h3><p>Always see how far you are through the quiz.</p></li>
+          <li class="card"><h3>Free, no account</h3><p>Open the page and start playing.</p></li>
+          <li class="card"><h3>Phone friendly</h3><p>Large answer buttons that are easy to tap.</p></li>
+          <li class="card"><h3>Keyboard friendly</h3><p>Move with Tab, choose with Enter, or press keys 1 to 4.</p></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="section alt">
+      <div class="container narrow">
+        <h2>Frequently asked questions</h2>
+        <details><summary>Is QuizSpark free?</summary><p>Yes. Every quiz on this site is free to play.</p></details>
+        <details><summary>Do I need an account?</summary><p>No. There is no sign-up or login.</p></details>
+        <details><summary>Are my scores saved?</summary><p>No. Your score is shown at the end of the quiz and is cleared when you leave or reload the page.</p></details>
+        <details><summary>Can I retake a quiz?</summary><p>Of course. Press "Try Again" on the score screen as often as you like.</p></details>
+        <details><summary>I found a mistake in a question. What should I do?</summary><p>Please email us with the question and the category so we can check it.</p></details>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="section">
+      <div class="container narrow center">
+        <h2>Contact us</h2>
+        <p>Ideas, corrections or a topic you would love to see? Write to us.</p>
+        <a class="btn btn-primary" href="mailto:support@yygamesstudio.com?subject=QuizSpark">Email us</a>
+        <p class="email">support@yygamesstudio.com</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p><strong>QuizSpark</strong>: short quizzes, bright ideas.</p>
+      <p><a href="../../">YY Games home</a> &middot; <a href="#home">Back to top</a> &middot; <a href="#categories">Categories</a> &middot; <a href="mailto:support@yygamesstudio.com">Email</a></p>
+    </div>
+  </footer>
+
+  <script src="questions.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
