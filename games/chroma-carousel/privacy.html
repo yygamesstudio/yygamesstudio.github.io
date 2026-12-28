@@ -27,10 +27,12 @@
   <p class="crumb"><a href="../../">YY Games</a> &rsaquo; <a href="../../#games">Games</a> &rsaquo; Chroma Carousel</p><h1>Privacy Policy for Chroma Carousel</h1>
   <p class="meta">Android app <strong>Chroma Carousel</strong> (package <code>com.chromacarousel.game</code>)<br>
   Developer: YY Games Studio (Google Play developer name)<br>
-  Effective date: 16 December 2026</p>
+  Effective date: 28 December 2026</p>
 
   <div class="summary">
-    <strong>In short:</strong> We (the developer) do not collect, store or sell any personal data.
+    <strong>In short:</strong> We (the developer) do not sell any data. Since version 1.9.2 our game server keeps a
+    small public player card (a random player code, the nickname you choose, your avatar picture and your level,
+    stars and weekly best) so friends, challenges and rankings work. Nothing else about you is stored.
     Your game progress stays on your device. The game shows ads through Google AdMob, and Google
     may collect some device data to show and measure those ads. If you use Google Play Games,
     Google stores your leaderboard scores and achievements, as explained below.
@@ -43,9 +45,8 @@
   Settings &rsaquo; Open-source licences.</p>
 
   <h2>2. Information we collect</h2>
-  <p><strong>We do not collect any personal information directly.</strong> The game has no accounts
-  of its own, no servers of our own and no analytics tools. Optional leaderboards and achievements
-  use your Google Play Games profile (see section 3b).</p>
+  <p>The game has no accounts (no email, phone number or password) and no analytics tools. Optional
+  achievements use your Google Play Games profile (see section 3b).</p>
   <p>Your progress (levels completed, stars, gold, powers, settings such as sound and music, and a
   saved board so you can resume a level) is stored <strong>only on your device</strong>, inside the
   app's private storage. It is never uploaded to us.</p>
@@ -60,6 +61,22 @@
   IP addresses or anything else about you. Requests reach it through our network provider (Cloudflare),
   which receives your IP address to deliver them; we do not use it to identify you. If the server cannot
   be reached, the game works as usual.</p>
+
+  <p><strong>Friends, invites, challenges and rankings</strong> (since versions 1.9.1 and 1.9.2): the game makes up a
+  random 6-character <strong>player code</strong> and a random secret on your device. When you are online it sends our
+  game server (game.yygamesstudio.com):</p>
+  <ul>
+    <li>your player code and a scrambled (hashed) form of the secret, so only your phone can change your card;</li>
+    <li>the <strong>nickname</strong> you typed in the Profile page (or nothing, then you are shown as "Player" and your
+      code) and which of the built-in avatar pictures you picked. Your own photo is never uploaded;</li>
+    <li>how many levels you have cleared, your total stars and your best weekly challenge result;</li>
+    <li>the player codes of friends you add, invite codes you enter, and friend challenges (level number and move counts).</li>
+  </ul>
+  <p>Other players can see your nickname, avatar picture, level, stars, weekly result and player code in the
+  rankings and in their friends list. Please don't use your real full name as a nickname. We use this
+  information only to run these game features; we do not sell it or use it for ads. Challenges are deleted after
+  14 days. To delete your player card, email us your player code (shown in the game's Profile page) and we
+  will remove it.</p>
 
   <h2>3. Advertising by Google AdMob</h2>
   <p>The game is free and shows ads using the Google Mobile Ads SDK (Google AdMob): optional rewarded
@@ -146,6 +163,8 @@
     <li>Data collected by Google AdMob is retained by Google according to its own policies. You can
       reset or delete your advertising ID as described above, and manage your Google data at
       <a href="https://myaccount.google.com/data-and-privacy">https://myaccount.google.com/data-and-privacy</a>.</li>
+    <li>Your player card and friends list stay on our game server until you ask us to delete them (email us
+      your player code). Uninstalling the game does not delete the card, but nobody can change it any more.</li>
     <li>Leaderboard scores and achievements are kept by Google Play Games until you delete your
       Play Games profile or its data for this game in the Google Play Games settings.</li>
   </ul>
