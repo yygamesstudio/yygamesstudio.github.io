@@ -1,65 +1,57 @@
-/* YY Games Studio site: header shadow on scroll, reveal-on-scroll, screenshot lightbox.
-   Tiny, dependency-free, and the pages work fine without it. */
+/* YY Games Studio site: footer year, screenshot viewer, sample quiz question. No dependencies. */
 (function () {
   "use strict";
-  var doc = document.documentElement;
-  doc.classList.add("js");
+  document.querySelectorAll("[data-year]").forEach(function (el) { el.textContent = new Date().getFullYear(); });
 
-  var header = document.querySelector(".site-header");
-  if (header) {
-    var onScroll = function () { header.classList.toggle("scrolled", window.scrollY > 8); };
-    window.addEventListener("scroll", onScroll, { passive: true });
-    onScroll();
+  // Screenshot viewer for .shots (buttons wrapping images)
+  var shots = Array.from(document.querySelectorAll(".shots button"));
+  if (shots.length && window.HTMLDialogElement) {
+    var box = document.createElement("dialog"), i = 0;
+    box.className = "box";
+    box.setAttribute("aria-label", "Screenshot viewer");
+    box.innerHTML = '<img alt=""><div><button class="btn sm" data-d="-1">Previous</button><button class="btn sm go" data-d="0">Close</button><button class="btn sm" data-d="1">Next</button></div>';
+    document.body.append(box);
+    var show = function (n) {
+      i = (n + shots.length) % shots.length;
+      var s = shots[i].querySelector("img"), t = box.querySelector("img");
+      t.src = s.src; t.alt = s.alt;
+    };
+    shots.forEach(function (b, n) { b.addEventListener("click", function () { show(n); box.showModal(); }); });
+    box.addEventListener("click", function (e) {
+      var d = e.target.getAttribute("data-d");
+      if (e.target === box || d === "0") box.close(); else if (d) show(i + Number(d));
+    });
+    box.addEventListener("keydown", function (e) {
+      if (e.key === "ArrowLeft") show(i - 1); if (e.key === "ArrowRight") show(i + 1);
+    });
   }
 
-  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var items = document.querySelectorAll(".reveal");
-  if (!reduce && "IntersectionObserver" in window) {
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (e) {
-        if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
+  // Sample quiz card
+  var ask = document.getElementById("ask");
+  if (ask) {
+    var Q = [
+      ["Which planet is known as the Red Planet?", ["Venus", "Mars", "Jupiter", "Mercury"], 1, "Rust-coloured iron dust makes Mars look red."],
+      ["What is 15% of 240?", ["24", "30", "36", "42"], 2, "10% is 24 and 5% is 12, so 36."],
+      ["Which gas do plants take in to make food?", ["Oxygen", "Nitrogen", "Hydrogen", "Carbon dioxide"], 3, "Photosynthesis turns it into sugar and oxygen."]
+    ], q = 0, score = 0;
+    var title = ask.querySelector("h3"), opts = ask.querySelector(".opts"), note = ask.querySelector(".foot-row p"), next = ask.querySelector("[data-next]");
+    var draw = function () {
+      title.textContent = Q[q][0]; note.textContent = "Question " + (q + 1) + " of " + Q.length; next.hidden = true; opts.textContent = "";
+      Q[q][1].forEach(function (t, n) {
+        var b = document.createElement("button");
+        b.className = "btn sm"; b.type = "button"; b.textContent = t;
+        b.addEventListener("click", function () {
+          var ok = n === Q[q][2]; if (ok) score++;
+          Array.from(opts.children).forEach(function (o, k) { o.disabled = true; if (k === Q[q][2]) { o.classList.add("right"); o.style.opacity = 1; } });
+          if (!ok) { b.classList.add("wrong"); b.style.opacity = 1; }
+          var end = q === Q.length - 1;
+          note.textContent = (ok ? "Correct! " : "Not quite. ") + Q[q][3] + (end ? " You scored " + score + " of " + Q.length + "." : "");
+          next.textContent = end ? "Try again" : "Next"; next.hidden = false;
+        });
+        opts.append(b);
       });
-    }, { rootMargin: "0px 0px -8% 0px" });
-    items.forEach(function (el) { io.observe(el); });
-  } else {
-    items.forEach(function (el) { el.classList.add("in"); });
+    };
+    next.addEventListener("click", function () { q = (q + 1) % Q.length; if (!q) score = 0; draw(); });
+    draw();
   }
-
-  var year = document.querySelectorAll("[data-year]");
-  year.forEach(function (el) { el.textContent = String(new Date().getFullYear()); });
-
-  // Lightbox for .shots galleries (buttons wrapping images).
-  var shots = Array.prototype.slice.call(document.querySelectorAll(".shots button"));
-  if (!shots.length) return;
-  var box = document.createElement("div");
-  box.className = "lightbox";
-  box.setAttribute("role", "dialog");
-  box.setAttribute("aria-modal", "true");
-  box.setAttribute("aria-label", "Screenshot viewer");
-  box.innerHTML = '<img alt=""><button class="lb-btn lb-prev" aria-label="Previous screenshot">&#8249;</button>' +
-    '<button class="lb-btn lb-next" aria-label="Next screenshot">&#8250;</button>' +
-    '<button class="lb-btn lb-close" aria-label="Close">&times;</button>';
-  document.body.appendChild(box);
-  var img = box.querySelector("img");
-  var idx = 0;
-  var last = null;
-  function show(i) {
-    idx = (i + shots.length) % shots.length;
-    var src = shots[idx].querySelector("img");
-    img.src = src.getAttribute("data-full") || src.src;
-    img.alt = src.alt;
-  }
-  function open(i) { last = document.activeElement; show(i); box.classList.add("open"); box.querySelector(".lb-close").focus(); }
-  function close() { box.classList.remove("open"); if (last) last.focus(); }
-  shots.forEach(function (b, i) { b.addEventListener("click", function () { open(i); }); });
-  box.querySelector(".lb-prev").addEventListener("click", function (e) { e.stopPropagation(); show(idx - 1); });
-  box.querySelector(".lb-next").addEventListener("click", function (e) { e.stopPropagation(); show(idx + 1); });
-  box.querySelector(".lb-close").addEventListener("click", close);
-  box.addEventListener("click", function (e) { if (e.target === box) close(); });
-  document.addEventListener("keydown", function (e) {
-    if (!box.classList.contains("open")) return;
-    if (e.key === "Escape") close();
-    else if (e.key === "ArrowLeft") show(idx - 1);
-    else if (e.key === "ArrowRight") show(idx + 1);
-  });
 })();

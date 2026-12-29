@@ -3,23 +3,23 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>YY Games Studio: calm, colourful puzzle games for Android</title>
-<meta name="description" content="YY Games Studio is an independent studio making calm, colourful puzzle games for Android. Meet Chroma Carousel: a 3D colour-sorting puzzle with 1000 levels, free on Google Play.">
+<title>YY Games Studio: free puzzle and quiz games</title>
+<meta name="description" content="YY Games Studio makes calm, colourful games that are free to play: Chroma Carousel, a 3D ring-sorting puzzle for Android with 1000 levels, and QuizSpark, a quiz in English and Hindi.">
 <link rel="canonical" href="https://yygamesstudio.com/">
-<meta name="theme-color" content="#150f3d">
+<meta name="theme-color" content="#7fd4ff">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="YY Games Studio">
-<meta property="og:title" content="YY Games Studio: calm, colourful puzzle games">
-<meta property="og:description" content="An independent studio making relaxing, beautiful puzzle games for Android.">
+<meta property="og:title" content="YY Games Studio: free puzzle and quiz games">
+<meta property="og:description" content="YY Games Studio makes calm, colourful games that are free to play: Chroma Carousel, a 3D ring-sorting puzzle for Android with 1000 levels, and QuizSpark, a quiz in English and Hindi.">
 <meta property="og:url" content="https://yygamesstudio.com/">
 <meta property="og:image" content="https://yygamesstudio.com/games/chroma-carousel/img/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" type="image/svg+xml" href="assets/img/logo.svg">
+<link rel="icon" href="assets/img/logo.svg">
 <link rel="apple-touch-icon" href="games/chroma-carousel/img/icon-192.png">
 <link rel="preload" href="assets/fonts/fredoka-latin.woff" as="font" type="font/woff" crossorigin>
-<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/style.css?v=3">
 <script type="application/ld+json">
 {"@context": "https://schema.org", "@type": "Organization", "name": "YY Games Studio",
  "url": "https://yygamesstudio.com/", "logo": "https://yygamesstudio.com/assets/img/logo.svg",
@@ -30,9 +30,10 @@
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header">
   <div class="wrap top">
-    <a class="brand" href="./"><img src="assets/img/logo.svg" alt="" width="38" height="38"><span>YY Games</span></a>
+    <a class="brand" href="./"><img src="assets/img/logo.svg" alt="" width="40" height="40"><span>YY Games</span></a>
     <nav class="nav" aria-label="Main">
       <a href="#games">Games</a>
+      <a href="#quiz">Quiz</a>
       <a href="#studio">Studio</a>
       <a href="#contact">Contact</a>
     </nav>
@@ -40,143 +41,146 @@
 </header>
 
 <main id="main">
-  <div class="wrap hero">
+<section class="scene hero day">
+  <img class="prop drift" src="assets/art/cloud.webp" width="222" height="141" alt="" style="left:25%;top:4%;width:clamp(76px,9vw,130px)">
+  <img class="prop drift" src="assets/art/cloud.webp" width="222" height="141" alt="" style="right:5%;top:3%;width:clamp(80px,10vw,150px)">
+  <img class="prop bob hide-s" src="assets/art/balloon.webp" width="323" height="420" alt="" style="left:42%;top:9%;width:clamp(64px,8.5vw,130px)">
+  <svg class="hill far" viewBox="0 0 1440 200" preserveAspectRatio="none" aria-hidden="true"><path fill="#a4e39a" d="M0 60C220 130 420 140 640 80S1040 0 1240 50 1400 100 1440 90V200H0Z"/></svg>
+  <svg class="hill " viewBox="0 0 1440 200" preserveAspectRatio="none" aria-hidden="true"><path fill="#62cf6f" d="M0 90C180 20 360 10 560 60S960 150 1160 80 1380 20 1440 40V200H0Z"/></svg>
+  <svg class="hill edge" viewBox="0 0 1440 200" preserveAspectRatio="none" aria-hidden="true"><path fill="#ffd257" d="M0 60C220 130 420 140 640 80S1040 0 1240 50 1400 100 1440 90V200H0Z"/></svg>
+  <img class="prop front hide-s" src="assets/art/flowers.webp" width="180" height="162" alt="" style="left:3%;bottom:clamp(34px,5vw,80px);width:clamp(54px,6vw,90px)">
+  <img class="prop front hide-s" src="assets/art/flowers.webp" width="180" height="162" alt="" style="left:34%;bottom:clamp(20px,4vw,56px);width:clamp(48px,5vw,76px)">
+  <div class="wrap split">
     <div>
-      <span class="eyebrow"><span class="dot"></span>Independent studio &middot; Android</span>
-      <h1>Calm games,<br><span class="gradient-text">bursting with colour.</span></h1>
-      <p class="lead">We make relaxing puzzle games you can pick up for two minutes or two hours: beautiful worlds, gentle music, no timers and no pressure.</p>
+      <h1>Games that feel like a day out</h1>
+      <p class="lead">We make calm puzzles and quick quizzes, free to play. No timers in our puzzles and no rush. Here's a little one to start with: sort the rings.</p>
       <div class="cta">
-        <a class="btn purple" href="games/chroma-carousel/">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M5 3.9v16.2c0 .8.9 1.3 1.6.9l13.3-8.1c.7-.4.7-1.4 0-1.8L6.6 3c-.7-.4-1.6.1-1.6.9z"/></svg>
-          Meet Chroma Carousel
-        </a>
-        <a class="btn ghost" href="#contact">Say hello</a>
+        <a class="btn go" href="https://play.google.com/store/apps/details?id=com.chromacarousel.game" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M5 3.6v16.8c0 .9 1 1.4 1.7.9l13.5-8.4c.7-.4.7-1.4 0-1.8L6.7 2.7C6 2.2 5 2.7 5 3.6z"/></svg>Get Chroma Carousel</a>
+        <a class="btn" href="quizspark/">Play QuizSpark</a>
       </div>
     </div>
-    <div class="device-stage" aria-hidden="true">
-      <span class="orb ring" style="width:110px;height:110px;border-width:16px;border-color:#ff4f8b;top:6%;right:4%;animation-delay:-2s"></span>
-      <span class="orb ring" style="width:70px;height:70px;border-width:11px;border-color:#2fd6ff;bottom:10%;left:2%;animation-delay:-4s"></span>
-      <span class="orb ring" style="width:52px;height:52px;border-width:9px;border-color:#ffc94a;top:44%;right:-2%;animation-delay:-1s"></span>
-      <div class="phone back"><img src="games/chroma-carousel/img/shot5.jpg" width="540" height="960" alt=""></div>
-      <div class="phone front"><img src="games/chroma-carousel/img/shot1.jpg" width="540" height="960" alt=""></div>
+    <div class="toy">
+      <canvas id="toy" width="640" height="560" tabindex="0" role="application" aria-label="Mini ring-sorting puzzle. Left and right arrows choose a peg, Enter lifts or drops its top rings." aria-describedby="toy-say"></canvas>
+      <div class="toybar">
+        <img src="assets/art/mascot.webp" width="370" height="352" alt="">
+        <p id="toy-say" aria-live="polite">Tap a peg to lift its top rings. Drag to spin.</p>
+        <button class="btn sm go" id="toy-btn" type="button">Restart</button>
+      </div>
     </div>
   </div>
+</section>
 
-  <section id="games" class="wrap">
-    <div class="section-head reveal">
-      <h2>Our games</h2>
-      <p>Crafted with care, tested level by level, and free to play.</p>
+<section class="scene sunset" id="games">
+  <img class="prop " src="assets/art/palace.webp" width="386" height="420" alt="" style="right:4%;bottom:clamp(30px,5vw,64px);width:clamp(74px,11vw,140px)">
+  <img class="prop " src="assets/art/cactus.webp" width="135" height="231" alt="" style="left:3%;bottom:clamp(40px,6vw,84px);width:clamp(34px,4.6vw,62px)">
+  <svg class="hill " viewBox="0 0 1440 200" preserveAspectRatio="none" aria-hidden="true"><path fill="#3a2a96" d="M0 110C260 40 420 20 720 40S1180 120 1440 50V200H0Z"/></svg>
+  <div class="wrap">
+    <div class="split flip">
+      <div>
+        <div class="title-row">
+          <img src="games/chroma-carousel/img/icon.webp" width="256" height="256" alt="">
+          <div><h2>Chroma Carousel</h2><p>On Google Play as Color Sort 3D: Chroma Rings</p></div>
+        </div>
+        <p class="lead">The full game behind the little board above. Spin a floating 3D carousel, sort every glossy ring onto its own peg and light the beacon.</p>
+        <p class="lead">It plays offline, needs no account, and every colour has its own symbol so colour-blind players can sort by shape.</p>
+        <div class="cta">
+          <a class="btn go" href="https://play.google.com/store/apps/details?id=com.chromacarousel.game" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M5 3.6v16.8c0 .9 1 1.4 1.7.9l13.5-8.4c.7-.4.7-1.4 0-1.8L6.7 2.7C6 2.2 5 2.7 5 3.6z"/></svg>Get it on Google Play</a>
+          <a class="btn" href="games/chroma-carousel/">See the game</a>
+        </div>
+      </div>
+      <div class="phones">
+        <div class="phone"><img src="games/chroma-carousel/img/s5.webp" width="600" height="1068" alt="A night-time board by the lagoon" loading=lazy></div>
+        <div class="phone"><img src="games/chroma-carousel/img/s1.webp" width="600" height="1068" alt="A stack of pink rings lifted on a snowy board" loading=lazy></div>
+        <div class="phone"><img src="games/chroma-carousel/img/s4.webp" width="600" height="1068" alt="The Vortex power clearing every yellow ring" loading=lazy></div>
+      </div>
     </div>
-    <article class="feature-game reveal">
-      <div class="art"><img src="games/chroma-carousel/img/og.jpg" width="1200" height="630" alt="Chroma Carousel: a glowing 3D carousel with stacks of colourful rings"></div>
-      <div class="body">
-        <div class="game-title">
-          <img src="games/chroma-carousel/img/icon-192.png" width="64" height="64" alt="">
-          <div><h3>Chroma Carousel</h3><span class="pill">Out now on Google Play</span></div>
-        </div>
-        <p class="muted">Spin a floating 3D carousel and sort glossy rings by colour. 1000 hand-checked levels across 50 worlds, boss levels, clever twists, daily rewards, leaderboards and friend duels.</p>
-        <div class="chips">
-          <span class="chip">3D puzzle</span><span class="chip">Relaxing</span><span class="chip">Colour-blind friendly</span><span class="chip">Free to play</span>
-        </div>
-        <div class="cta" style="margin-top:18px">
-          <a class="btn sm" href="https://play.google.com/store/apps/details?id=com.chromacarousel.game" rel="noopener">Get it on Google Play</a>
-          <a class="btn sm ghost" href="games/chroma-carousel/">Explore the game</a>
-        </div>
-      </div>
-    </article>
-    <!-- GAME CARD: QuizSpark -->
-    <article class="feature-game reveal" style="margin-top:16px">
-      <div class="art"><img src="quizspark/images/banner.svg" width="1024" height="500" alt="QuizSpark quiz banner"></div>
-      <div class="body">
-        <div class="game-title">
-          <img src="quizspark/images/logo.svg" width="64" height="64" alt="">
-          <div><h3>QuizSpark</h3><span class="pill">Play free in your browser</span></div>
-        </div>
-        <p class="muted">Quick quizzes in English and Hindi for Indian students, from Class 5 to Bank, SSC, UPSC and UGC-NET: GK, science, maths, history, polity, reasoning and more, with accounts and leaderboards.</p>
-        <div class="cta" style="margin-top:18px">
-          <a class="btn sm" href="quizspark/">Play QuizSpark</a>
-          <a class="btn sm ghost" href="games/quizspark/privacy.html">Privacy policy</a>
-        </div>
-      </div>
-    </article>
-    <!-- /GAME CARD -->
-  </section>
+    <ul class="figures">
+      <li><b>1000</b><span>levels, each checked to be solvable</span></li>
+      <li><b>50</b><span>worlds, with bosses after level 500</span></li>
+      <li><b>0</b><span>timers and in-app purchases</span></li>
+      <li><b>Free</b><span>with no ads between levels</span></li>
+    </ul>
+  </div>
+</section>
 
-  <section class="wrap" aria-label="Chroma Carousel in numbers">
-    <div class="stats reveal">
-      <div class="stat"><b class="gradient-text">1000</b><span>levels</span></div>
-      <div class="stat"><b class="gradient-text">50</b><span>worlds</span></div>
-      <div class="stat"><b class="gradient-text">12</b><span>colours &amp; symbols</span></div>
-      <div class="stat"><b class="gradient-text">0</b><span>timers</span></div>
+<section class="scene quiz" id="quiz">
+  <svg class="hill " viewBox="0 0 1440 200" preserveAspectRatio="none" aria-hidden="true"><path fill="#ffd3e4" d="M0 90C180 20 360 10 560 60S960 150 1160 80 1380 20 1440 40V200H0Z"/></svg>
+  <img class="prop front" src="assets/art/tent_blue.webp" width="202" height="245" alt="" style="right:7%;bottom:clamp(36px,6vw,84px);width:clamp(70px,10vw,150px)">
+  <img class="prop front bob" src="assets/art/balloons.webp" width="153" height="235" alt="" style="right:24%;bottom:clamp(44px,6vw,84px);width:clamp(40px,5vw,72px)">
+  <div class="wrap split">
+    <div>
+      <div class="title-row">
+        <img src="quizspark/images/logo.svg" width="88" height="88" alt="">
+        <div><h2>QuizSpark</h2><p>Free in your browser, in English and Hindi</p></div>
+      </div>
+      <p class="lead">Quick quizzes for Indian students, from Class 5 to Bank, SSC, UPSC and UGC-NET. Pick your goal, play a round and climb the leaderboard.</p>
+      <p class="lead">There are more than 23,000 questions in each language, across 11 subjects.</p>
+      <ul class="subjects"><li>General knowledge</li><li>Science</li><li>Maths</li><li>Technology</li><li>History</li><li>Geography</li><li>Polity</li><li>Economy</li><li>English</li><li>Aptitude</li><li>Research</li></ul>
+      <div class="cta"><a class="btn go" href="quizspark/"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M5 3.6v16.8c0 .9 1 1.4 1.7.9l13.5-8.4c.7-.4.7-1.4 0-1.8L6.7 2.7C6 2.2 5 2.7 5 3.6z"/></svg>Play QuizSpark</a></div>
     </div>
-  </section>
+    <div class="ask" id="ask">
+      <h3>Which planet is known as the Red Planet?</h3>
+      <div class="opts"></div>
+      <div class="foot-row"><p aria-live="polite">Question 1 of 3</p><button class="btn sm go" type="button" data-next hidden>Next</button></div>
+    </div>
+  </div>
+</section>
 
-  <section id="studio" class="wrap">
-    <div class="section-head reveal">
-      <h2>How we make games</h2>
-      <p>A small studio with simple promises.</p>
+<section class="scene blossom" id="studio">
+  <img class="prop " src="assets/art/tree_blossom.webp" width="172" height="218" alt="" style="left:2%;bottom:clamp(20px,3vw,44px);width:clamp(56px,8vw,110px)">
+  <img class="prop " src="assets/art/tree_blossom.webp" width="172" height="218" alt="" style="right:3%;bottom:clamp(30px,4.6vw,66px);width:clamp(60px,8.5vw,112px)">
+  <img class="prop " src="assets/art/castle.webp" width="373" height="420" alt="" style="right:15%;bottom:clamp(36px,5vw,70px);width:clamp(66px,9vw,120px)">
+  <svg class="hill " viewBox="0 0 1440 200" preserveAspectRatio="none" aria-hidden="true"><path fill="#1d1546" d="M0 60C220 130 420 140 640 80S1040 0 1240 50 1400 100 1440 90V200H0Z"/></svg>
+  <div class="wrap">
+    <h2>A small studio with simple promises</h2>
+    <p class="lead">YY Games is an independent studio. We build the games, draw the worlds and answer the emails ourselves.</p>
+    <div class="trio">
+      <div><img src="assets/art/avatar_a2.webp" width="252" height="252" alt="" loading="lazy"><h3>Calm by design</h3><p>Our puzzles have no timers and unlimited undo. Stop halfway through a level and pick it up right where you left it.</p></div>
+      <div><img src="assets/art/gift.webp" width="178" height="199" alt="" loading="lazy"><h3>Free, and fair about it</h3><p>Ads pay for the games. In Chroma Carousel that means one small banner, nothing between levels, and extra rewards only when you choose to watch.</p></div>
+      <div><img src="assets/art/avatar_a4.webp" width="252" height="252" alt="" loading="lazy"><h3>Your data stays yours</h3><p>We never sell data, and you can play both games without giving your name or email. Each game has its own plain-words <a href="privacy.html">privacy policy</a>.</p></div>
     </div>
-    <div class="grid-3">
-      <div class="card reveal">
-        <div class="icon-tile" style="--c:#2fd6ff"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z"/></svg></div>
-        <h3>Calm by design</h3>
-        <p>No timers, no pressure, no punishing streak resets. Undo freely and play at your own pace, with original music made for relaxing.</p>
-      </div>
-      <div class="card reveal">
-        <div class="icon-tile" style="--c:#22c562"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5l-8-3zm-1.2 14.2-3.5-3.5 1.4-1.4 2.1 2.1 4.9-4.9 1.4 1.4-6.3 6.3z"/></svg></div>
-        <h3>Fair &amp; private</h3>
-        <p>Our games are free and never sell your data. No ads interrupt your play: no ads between levels, and the bigger rewards come from ads you choose to watch.</p>
-      </div>
-      <div class="card reveal">
-        <div class="icon-tile" style="--c:#ff4f8b"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 21s-7.5-4.6-9.6-9.2C.9 8.3 3 4.5 6.7 4.5c2 0 3.6 1.1 4.3 2.6.7-1.5 2.3-2.6 4.3-2.6 3.7 0 5.8 3.8 4.3 7.3C19.5 16.4 12 21 12 21z"/></svg></div>
-        <h3>Made with care</h3>
-        <p>Every level is checked to be solvable, every colour has a symbol for colour-blind players, and every update is shaped by player feedback.</p>
-      </div>
-    </div>
-  </section>
+  </div>
+</section>
 
-  <section id="contact" class="wrap">
-    <div class="band reveal">
-      <h2>Let's talk</h2>
-      <p>Questions, feedback, press or business enquiries: we read every message.</p>
-      <div class="cta">
-        <a class="btn blue" href="mailto:support@yygamesstudio.com">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zm9 7.2L4 7.3V17h16V7.3l-8 4.9zM19.4 7H4.6L12 11.5 19.4 7z"/></svg>
-          support@yygamesstudio.com
-        </a>
-      </div>
-    </div>
-  </section>
+<section class="scene nightfall" id="contact">
+  <img class="prop " src="assets/art/dark_castle.webp" width="373" height="420" alt="" style="right:6%;bottom:clamp(40px,6vw,90px);width:clamp(110px,20vw,290px)">
+  <img class="prop bob" src="assets/art/planet.webp" width="256" height="154" alt="" style="right:34%;top:9%;width:clamp(70px,9vw,130px)">
+  <img class="prop " src="assets/art/lantern.webp" width="140" height="233" alt="" style="left:46%;bottom:clamp(50px,8vw,116px);width:clamp(36px,5vw,72px)">
+  <svg class="hill " viewBox="0 0 1440 200" preserveAspectRatio="none" aria-hidden="true"><path fill="#130d33" d="M0 110C260 40 420 20 720 40S1180 120 1440 50V200H0Z"/></svg>
+  <div class="wrap">
+    <h2>Say hello</h2>
+    <p class="lead">Found a bug, have an idea, or want to tell us your favourite world? We read every message.</p>
+    <div class="cta"><a class="btn go" href="mailto:support@yygamesstudio.com">support@yygamesstudio.com</a><a class="btn" href="games/chroma-carousel/support.html">Game help</a></div>
+  </div>
+</section>
 </main>
 
 <footer>
   <div class="wrap">
     <div class="foot">
       <div class="about">
-        <a class="brand" href="./"><img src="assets/img/logo.svg" alt="" width="38" height="38"><span>YY Games</span></a>
-        <p style="margin-top:12px">Calm, colourful puzzle games for Android, made by an independent studio.</p>
+        <a class="brand" href="./"><img src="assets/img/logo.svg" alt="" width="40" height="40"><span>YY Games</span></a>
+        <p>An independent studio making calm puzzles and quick quizzes, free to play.</p>
       </div>
-      <div>
-        <h4>Games</h4>
-        <ul>
-          <li><a href="games/chroma-carousel/">Chroma Carousel</a></li>
-          <li><a href="games/chroma-carousel/support.html">Support</a></li>
-          <li><a href="games/chroma-carousel/privacy.html">Game privacy policy</a></li>
-          <li><a href="quizspark/">QuizSpark</a></li>
-        </ul>
-      </div>
-      <div>
-        <h4>Studio</h4>
-        <ul>
-          <li><a href="#studio">About</a></li>
-          <li><a href="privacy.html">Privacy</a></li>
-          <li><a href="mailto:support@yygamesstudio.com">Contact</a></li>
-        </ul>
-      </div>
+      <div><h4>Chroma Carousel</h4><ul>
+        <li><a href="games/chroma-carousel/">About the game</a></li>
+        <li><a href="games/chroma-carousel/support.html">Support</a></li>
+        <li><a href="games/chroma-carousel/privacy.html">Privacy policy</a></li>
+      </ul></div>
+      <div><h4>QuizSpark</h4><ul>
+        <li><a href="quizspark/">Play now</a></li>
+        <li><a href="games/quizspark/privacy.html">Privacy policy</a></li>
+      </ul></div>
+      <div><h4>Studio</h4><ul>
+        <li><a href="#studio">About us</a></li>
+        <li><a href="privacy.html">Privacy</a></li>
+        <li><a href="mailto:support@yygamesstudio.com">Contact</a></li>
+      </ul></div>
     </div>
     <div class="legal"><span>&copy; <span data-year>2026</span> YY Games Studio</span><span>Google Play is a trademark of Google LLC.</span></div>
   </div>
 </footer>
-<script src="assets/site.js" defer></script>
+<script src="assets/site.js?v=3" defer></script>
+<script src="assets/toy.js?v=3" defer></script>
 </body>
 </html>

@@ -5,32 +5,59 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Page not found · YY Games Studio</title>
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#150f3d">
-<link rel="icon" type="image/svg+xml" href="/assets/img/logo.svg">
+<meta name="theme-color" content="#7fd4ff">
+<link rel="icon" href="/assets/img/logo.svg">
+<link rel="apple-touch-icon" href="/games/chroma-carousel/img/icon-192.png">
 <link rel="preload" href="/assets/fonts/fredoka-latin.woff" as="font" type="font/woff" crossorigin>
-<link rel="stylesheet" href="/assets/style.css">
+<link rel="stylesheet" href="/assets/style.css?v=3">
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 <header class="site-header">
   <div class="wrap top">
-    <a class="brand" href="/"><img src="/assets/img/logo.svg" alt="" width="38" height="38"><span>YY Games</span></a>
+    <a class="brand" href="/"><img src="/assets/img/logo.svg" alt="" width="40" height="40"><span>YY Games</span></a>
     <nav class="nav" aria-label="Main">
       <a href="/#games">Games</a>
       <a href="/#contact">Contact</a>
     </nav>
   </div>
 </header>
-<main class="wrap lost">
-  <div class="device-stage" style="min-height:180px" aria-hidden="true">
-    <span class="orb ring" style="position:relative;width:120px;height:120px;border-width:18px;border-color:#ff4f8b"></span>
-  </div>
-  <h1>Lost a <span class="gradient-text">ring?</span></h1>
-  <p class="lead">This page rolled off the carousel. Let's get you back on track.</p>
-  <div class="cta" style="justify-content:center">
-    <a class="btn purple" href="/">Back to YY Games</a>
-    <a class="btn ghost" href="/games/chroma-carousel/">Chroma Carousel</a>
-  </div>
+
+<main id="main">
+<section class="scene day" style="min-height:74vh">
+  <img class="prop drift" src="/assets/art/cloud.webp" width="222" height="141" alt="" style="left:6%;top:9%;width:clamp(100px,14vw,200px)">
+  <svg class="hill far" viewBox="0 0 1440 200" preserveAspectRatio="none" aria-hidden="true"><path fill="#a4e39a" d="M0 60C220 130 420 140 640 80S1040 0 1240 50 1400 100 1440 90V200H0Z"/></svg><svg class="hill " viewBox="0 0 1440 200" preserveAspectRatio="none" aria-hidden="true"><path fill="#62cf6f" d="M0 90C180 20 360 10 560 60S960 150 1160 80 1380 20 1440 40V200H0Z"/></svg>
+  <img class="prop front bob" src="/assets/art/mascot.webp" width="370" height="352" alt="" style="right:9%;bottom:clamp(50px,8vw,120px);width:clamp(130px,22vw,310px)">
+  <div class="wrap"><h1>This ring rolled away</h1><p class="lead">We can't find that page. Let's get you back to the carousel.</p>
+  <div class="cta"><a class="btn go" href="/">Go to the home page</a><a class="btn" href="/games/chroma-carousel/">Chroma Carousel</a></div></div>
+</section>
 </main>
-<script src="/assets/site.js" defer></script>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div class="about">
+        <a class="brand" href="/"><img src="/assets/img/logo.svg" alt="" width="40" height="40"><span>YY Games</span></a>
+        <p>An independent studio making calm puzzles and quick quizzes, free to play.</p>
+      </div>
+      <div><h4>Chroma Carousel</h4><ul>
+        <li><a href="/games/chroma-carousel/">About the game</a></li>
+        <li><a href="/games/chroma-carousel/support.html">Support</a></li>
+        <li><a href="/games/chroma-carousel/privacy.html">Privacy policy</a></li>
+      </ul></div>
+      <div><h4>QuizSpark</h4><ul>
+        <li><a href="/quizspark/">Play now</a></li>
+        <li><a href="/games/quizspark/privacy.html">Privacy policy</a></li>
+      </ul></div>
+      <div><h4>Studio</h4><ul>
+        <li><a href="/#studio">About us</a></li>
+        <li><a href="/privacy.html">Privacy</a></li>
+        <li><a href="mailto:support@yygamesstudio.com">Contact</a></li>
+      </ul></div>
+    </div>
+    <div class="legal"><span>&copy; <span data-year>2026</span> YY Games Studio</span><span>Google Play is a trademark of Google LLC.</span></div>
+  </div>
+</footer>
+<script src="/assets/site.js?v=3" defer></script>
 </body>
 </html>
