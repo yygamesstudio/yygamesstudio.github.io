@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How we build and check 1000 levels · Chroma Carousel</title>
+<meta name="description" content="A behind-the-scenes look at how Chroma Carousel levels are made, how every one is proven solvable, and how par is set.">
+<link rel="canonical" href="https://yygamesstudio.com/games/chroma-carousel/guides/how-levels-are-made.html">
+<meta name="theme-color" content="#7fd4ff">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="YY Games Studio">
+<meta property="og:title" content="How we build and check 1000 levels · Chroma Carousel">
+<meta property="og:description" content="A behind-the-scenes look at how Chroma Carousel levels are made, how every one is proven solvable, and how par is set.">
+<meta property="og:url" content="https://yygamesstudio.com/games/chroma-carousel/guides/how-levels-are-made.html">
+<meta property="og:image" content="https://yygamesstudio.com/games/chroma-carousel/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../../games/chroma-carousel/img/icon-192.png">
+<link rel="apple-touch-icon" href="../../../games/chroma-carousel/img/icon-192.png">
+<link rel="preload" href="../../../assets/fonts/fredoka-latin.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="../../../assets/style.css?v=5">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap top">
+    <a class="brand" href="../../../"><img src="../../../assets/img/logo.svg" alt="" width="40" height="40"><span>YY Games</span></a>
+    <nav class="nav" aria-label="Main">
+      <a href="../../../games/chroma-carousel/">The game</a>
+      <a href="../../../games/chroma-carousel/guides/">Guides</a>
+      <a href="../../../games/chroma-carousel/support.html">Support</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="docband"><div class="wrap"><article class="doc">
+  <p class="crumb"><a href="../../../">YY Games</a> &rsaquo; <a href="../../../games/chroma-carousel/">Chroma Carousel</a> &rsaquo; <a href="../../../games/chroma-carousel/guides/">Guides</a> &rsaquo; How levels are made</p>
+  <h1>How we build and check 1000 levels</h1>
+  <p class="meta">Behind the scenes: why no level is impossible, and how par is set.</p>
+<p>With 1000 levels, it is fair to wonder whether every one can really be solved. Here is how the levels are made, and why we are confident that every one can be finished without buying or using anything.</p>
+<h2>Step 1: a recipe for each level</h2>
+<p>Every level number has a recipe: how many colours, how many empty pegs, how much frost, how many locks and tinted pegs. The recipe follows the journey. Level 1 has three colours, level 131 is the first with all twelve, and every fifth level is eased slightly so the difficulty comes in waves.</p>
+<h2>Step 2: a shuffle that never changes</h2>
+<p>The rings are then shuffled. The shuffle starts from a fixed number tied to the level, so the result is the same on every phone in the world, every time. That is why level 57 on your phone is level 57 on your friend's phone, and why challenges between friends are fair.</p>
+<h2>Step 3: the computer plays it</h2>
+<p>A solver tries to finish the board. It works like a careful player with a perfect memory: it looks at every legal move, prefers positions with fewer mixed pegs, and never visits the same position twice. It follows the same rules as you do and may not use powers.</p>
+<p>If it finds no solution within its limit, the board is thrown away and the rings are shuffled again. Only a board that has actually been solved goes any further.</p>
+<h2>Step 4: locks and tints come from the solution</h2>
+<p>Adding locks to a finished board is risky, because one dome in the wrong place can make it impossible. So we do it the other way round. We already hold a full solution. We go through it and ask which pegs are not touched until after a certain colour is finished. Those are the pegs that can safely wear a dome of that colour, because the solution still works.</p>
+<p>Tinted pegs work the same way. A peg gets a tint only if the solution never puts another colour on it.</p>
+<h2>Step 5: setting par</h2>
+<p>With the final board in hand, the solver looks for a shorter answer. The shortest one it finds becomes par. We do not claim it is the shortest that exists. A 12-colour board has more positions than we could ever check, so a clever player can sometimes beat par by a move or two.</p>
+<h2>Step 6: checking all of them, again and again</h2>
+<p>Before a new version goes out, a separate check builds and solves every level from first to last. When we wrote this guide we also measured the boards in the released game against the newest version we are working on. All 1000 matched, move for move. That matters, because your stars should never change under you.</p>
+<h2>What we learned from the numbers</h2>
+<div class="tbl " tabindex="0"><table><thead><tr><th scope="col">Fact</th><th scope="col">Number</th></tr></thead><tbody><tr><th scope="row">Shortest par</th><td>6 moves (level 3)</td></tr><tr><th scope="row">Longest par</th><td>49 moves (levels 264, 514 and 734)</td></tr><tr><th scope="row">Levels with five-ring pegs</th><td>175</td></tr><tr><th scope="row">Levels with a bomb</th><td>100</td></tr><tr><th scope="row">Gold rings in the whole game</th><td>366</td></tr><tr><th scope="row">Frosted rings in the whole game</th><td>14,230</td></tr><tr><th scope="row">Moves to play everything at par</th><td>40,920</td></tr></tbody></table></div>
+<h2>Still think one is impossible?</h2>
+<p>Tell us. Send the level number to <a href="mailto:support@yygamesstudio.com">support@yygamesstudio.com</a> and we will look at it. If you are stuck right now, <a href="hard-levels.html">how to beat the hard levels</a> explains how to spot a dead end and where to undo to.</p>
+  <p class="next"><a class="btn" href="./">Back to all guides</a></p>
+</article></div></main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div class="about">
+        <a class="brand" href="../../../"><img src="../../../assets/img/logo.svg" alt="" width="40" height="40"><span>YY Games</span></a>
+        <p>An independent studio making calm puzzles and quick quizzes, free to play.</p>
+      </div>
+      <div><h4>Chroma Carousel</h4><ul>
+        <li><a href="../../../games/chroma-carousel/">About the game</a></li>
+        <li><a href="../../../games/chroma-carousel/guides/">Guides</a></li>
+        <li><a href="../../../games/chroma-carousel/support.html">Support</a></li>
+        <li><a href="../../../games/chroma-carousel/privacy.html">Privacy policy</a></li>
+      </ul></div>
+      <div><h4>QuizSpark</h4><ul>
+        <li><a href="../../../quizspark/">Play now</a></li>
+        <li><a href="../../../learn/">Study notes</a></li>
+        <li><a href="../../../games/quizspark/privacy.html">Privacy policy</a></li>
+      </ul></div>
+      <div><h4>Studio</h4><ul>
+        <li><a href="../../../about.html">About us</a></li>
+        <li><a href="../../../contact.html">Contact</a></li>
+        <li><a href="../../../privacy.html">Privacy</a></li>
+      </ul></div>
+    </div>
+    <div class="legal"><span>&copy; <span data-year>2026</span> YY Games Studio</span><span>Google Play is a trademark of Google LLC.</span></div>
+  </div>
+</footer>
+<script src="../../../assets/site.js?v=5" defer></script>
+</body>
+</html>

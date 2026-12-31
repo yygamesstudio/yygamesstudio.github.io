@@ -202,6 +202,37 @@ details p { max-width: 68ch; padding-bottom: 8px; }
 .mailcard p { margin: 0 0 4px; }
 .mailcard a { font: 650 clamp(1.15rem, 3.6vw, 1.6rem)/1.2 var(--display); color: var(--ink); }
 
+/* guides and study notes */
+.doc ol, .doc ul { padding-left: 1.4em; }
+.cards { list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 16px; margin: 26px 0; }
+.cards, .doc .cards { padding: 0; } .cards li, .doc .cards li { margin: 0; }
+.cards a, .doc .cards a { display: flex; align-items: center; gap: 16px; height: 100%; padding: 16px 18px; background: var(--paper); color: var(--ink); border: 3px solid var(--ink); border-radius: 22px; text-decoration: none; }
+.cards a:hover { background: #fff3c4; }
+.cards img { width: 64px; height: 64px; object-fit: contain; flex: none; }
+.cards b { display: block; font: 650 1.2rem/1.2 var(--display); margin-bottom: 4px; }
+.tbl { overflow-x: auto; border: 3px solid var(--ink); border-radius: 18px; background: var(--paper); margin: 20px 0 26px; }
+.tbl table { border-collapse: collapse; width: 100%; font-size: .97rem; line-height: 1.45; }
+.tbl th, .tbl td { text-align: left; vertical-align: top; padding: 11px 14px; }
+.tbl thead th { background: #fff3c4; font: 650 1rem/1.25 var(--display); }
+.tbl tbody tr + tr > * { border-top: 1px solid #d9d2ee; }
+.tbl tbody th { font-weight: 650; }
+.tbl.wide { max-height: 560px; overflow: auto; } .tbl.wide table { min-width: 700px; } .tbl.wide thead th { position: sticky; top: 0; z-index: 1; }
+.board { margin: 22px 0; padding: 18px; background: #e2f6ff; border: 3px solid var(--ink); border-radius: 22px; }
+.board > div { display: flex; flex-wrap: wrap; justify-content: center; gap: 20px 34px; }
+.board svg { max-width: 100%; height: auto; }
+.board figcaption { margin-top: 12px; text-align: center; font-size: .97rem; }
+.finder { background: var(--sun); border: 3px solid var(--ink); border-radius: 26px; padding: 20px 22px; margin: 24px 0; }
+.finder label { font: 650 1.2rem/1.3 var(--display); }
+.finder > div:first-of-type { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 10px; }
+.finder input { font: 650 1.3rem/1 var(--display); color: var(--ink); width: 130px; min-height: 52px; padding: 8px 14px; border: 3px solid var(--ink); border-radius: 16px; background: var(--paper); }
+.found h3 { margin: 20px 0 8px; } .found dl { margin: 0; }
+.found dl div { display: flex; justify-content: space-between; gap: 18px; padding: 8px 0; border-top: 1px solid rgb(43 31 82 / .35); }
+.found dt { font-weight: 650; } .found dd { margin: 0; text-align: right; }
+.next { margin-top: 40px; } .doc .next a { color: var(--ink); }
+#guides .cards { grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); }
+@media (max-width: 600px) { .tbl table { font-size: .9rem; } .tbl th, .tbl td { padding: 9px 8px; overflow-wrap: anywhere; } .tbl thead th { font-size: .92rem; overflow-wrap: normal; } .tbl tbody th { overflow-wrap: normal; hyphens: auto; } }
+.face { float: right; width: 130px; margin: 0 0 12px 20px; }
+
 /* footer */
 footer { background: #130d33; color: #d9d2ff; padding-block: 48px 28px; }
 .foot { display: grid; grid-template-columns: 1.8fr 1fr 1fr 1fr; gap: 32px; }
