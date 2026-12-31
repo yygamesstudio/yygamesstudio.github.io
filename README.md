@@ -11,7 +11,7 @@ app-ads.txt             AdMob publisher line — ONE file covers ALL apps (must 
 assets/style.css        shared styles for every page
 assets/img/logo.svg     studio logo / favicon
 assets/art/*.webp       scenery and characters exported from the game (ChromaCarousel/assets/map)
-assets/site.js          screenshot viewer + the sample quiz question on the home page
+assets/site.js          screenshot viewer, sample quiz question, "pick a world" stage on the game page
 assets/toy.js           the playable mini carousel in the home page hero (3 boards, all solvable)
 quizspark/              the QuizSpark web game (maintained separately)
 games/<game-slug>/      one folder per game or app:
@@ -25,7 +25,7 @@ games/<game-slug>/      one folder per game or app:
 1. Copy `games/chroma-carousel/` to `games/<new-slug>/` (lowercase, dashes).
 2. In the copy, replace the game name, texts, package name, store link and images in `img/`.
    Update `privacy.html` if the new app uses different services (analytics, login, purchases...).
-3. In `index.html`, copy one `<section class="scene ...">` block and point it at the new folder. Its `hill` colour must match the next section's top colour.
+3. In `index.html`, copy one `<section class="scene ...">` block and point it at the new folder. Its `.land` block holds the hills and the scenery standing on them (positions are percentages, so they stay put at every size); the last hill's colour must match the next section's top colour, and `--pad` on the section keeps the text above the tallest picture.
 4. In `privacy.html` (root), add one line for the new app's policy.
 5. `app-ads.txt`: nothing to do if the new app uses the same AdMob account.
 

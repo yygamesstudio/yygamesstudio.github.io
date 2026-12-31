@@ -1,4 +1,4 @@
-/* YY Games Studio site: footer year, screenshot viewer, sample quiz question. No dependencies. */
+/* YY Games Studio site: footer year, screenshot viewer, sample quiz question, world picker. No dependencies. */
 (function () {
   "use strict";
   document.querySelectorAll("[data-year]").forEach(function (el) { el.textContent = new Date().getFullYear(); });
@@ -23,6 +23,32 @@
     });
     box.addEventListener("keydown", function (e) {
       if (e.key === "ArrowLeft") show(i - 1); if (e.key === "ArrowRight") show(i + 1);
+    });
+  }
+
+  // Pick a world: swap the colours and the five pictures standing on the hills
+  var stage = document.querySelector(".stage");
+  if (stage) {
+    var picks = Array.from(stage.querySelectorAll(".picker button")), pics = Array.from(stage.querySelectorAll(".diorama img")), where = stage.querySelector(".where"), turn = 0;
+    var root = pics[0].getAttribute("src").replace(/[^/]*$/, "");
+    picks.forEach(function (b) {
+      b.addEventListener("click", function () {
+        var mine = ++turn, c = b.dataset.c.split(","), n = Number(b.dataset.n);
+        picks.forEach(function (o) { o.setAttribute("aria-pressed", String(o === b)); });
+        ["--s1", "--s2", "--near", "--far"].forEach(function (k, i) { stage.parentNode.style.setProperty(k, c[i]); });
+        stage.style.setProperty("--fg", b.dataset.dark === "1" ? "#fff" : "#2b1f52");
+        where.textContent = "World " + n + ", levels " + (n * 20 - 19) + " to " + n * 20;
+        b.scrollIntoView({ block: "nearest", inline: "center" });
+        b.dataset.pics.split(",").forEach(function (name, i) { // pictures are listed landmark first
+          var el = pics[[2, 1, 3, 0, 4][i]], im = new Image();
+          im.onload = function () {
+            if (mine !== turn) return;
+            el.classList.remove("in"); el.width = im.naturalWidth; el.height = im.naturalHeight; el.src = im.src;
+            void el.offsetWidth; el.style.animationDelay = i * 0.07 + "s"; el.classList.add("in");
+          };
+          im.src = root + name + ".webp";
+        });
+      });
     });
   }
 

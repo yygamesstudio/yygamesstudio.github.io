@@ -9,7 +9,7 @@
 <link rel="icon" href="/assets/img/logo.svg">
 <link rel="apple-touch-icon" href="/games/chroma-carousel/img/icon-192.png">
 <link rel="preload" href="/assets/fonts/fredoka-latin.woff" as="font" type="font/woff" crossorigin>
-<link rel="stylesheet" href="/assets/style.css?v=3">
+<link rel="stylesheet" href="/assets/style.css?v=4">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -24,10 +24,19 @@
 </header>
 
 <main id="main">
-<section class="scene day" style="min-height:74vh">
-  <img class="prop drift" src="/assets/art/cloud.webp" width="222" height="141" alt="" style="left:6%;top:9%;width:clamp(100px,14vw,200px)">
-  <svg class="hill far" viewBox="0 0 1440 200" preserveAspectRatio="none" aria-hidden="true"><path fill="#a4e39a" d="M0 60C220 130 420 140 640 80S1040 0 1240 50 1400 100 1440 90V200H0Z"/></svg><svg class="hill " viewBox="0 0 1440 200" preserveAspectRatio="none" aria-hidden="true"><path fill="#62cf6f" d="M0 90C180 20 360 10 560 60S960 150 1160 80 1380 20 1440 40V200H0Z"/></svg>
-  <img class="prop front bob" src="/assets/art/mascot.webp" width="370" height="352" alt="" style="right:9%;bottom:clamp(50px,8vw,120px);width:clamp(130px,22vw,310px)">
+<section class="scene day" style="--pad:0.321;min-height:78vh">
+  <img class="cloud c2" src="/assets/art/cloud.webp" width="222" height="141" alt="">
+  <div class="land " style="aspect-ratio:1440/340" aria-hidden="true">
+  <svg viewBox="0 0 1440 340"><path class="ln" fill="#a4e39a" d="M-10 102C30 96 70 88 110 80C150 72 190 64 230 58C270 52 310 48 350 46C390 45 430 47 470 51C510 55 550 62 590 70C630 77 670 86 710 93C750 101 790 107 830 110C870 114 910 115 950 113C990 111 1030 106 1070 100C1110 93 1150 85 1190 77C1230 69 1270 61 1310 56C1350 50 1390 47 1430 46C1437 46 1443 46 1450 46V350H-10Z"/></svg>
+  <img src="/assets/art/windmill.webp" width="288" height="420" alt="" loading="lazy" style="left:20.8%;bottom:82.1%;width:7.6%">
+  <svg viewBox="0 0 1440 340"><path class="ln" fill="#62cf6f" d="M-10 171C30 176 70 181 110 184C150 188 190 190 230 191C270 191 310 191 350 189C390 187 430 184 470 179C510 175 550 170 590 165C630 160 670 155 710 151C750 147 790 143 830 141C870 139 910 139 950 139C990 140 1030 142 1070 146C1110 149 1150 153 1190 158C1230 163 1270 168 1310 173C1350 178 1390 182 1430 185C1437 186 1443 186 1450 187V350H-10Z"/></svg>
+  <img src="/assets/art/tree_green.webp" width="172" height="218" alt="" loading="lazy" style="left:7.6%;bottom:42.5%;width:7.6%">
+  <img src="/assets/art/flowers.webp" width="180" height="162" alt="" loading="lazy" style="left:29.9%;bottom:43.2%;width:5.3%">
+  <img src="/assets/art/mascot.webp" width="370" height="352" alt="" loading="lazy" class="bob" style="left:50.0%;bottom:51.2%;width:13.9%">
+  <img src="/assets/art/bush.webp" width="170" height="158" alt="" loading="lazy" style="left:66.7%;bottom:56.0%;width:5.6%">
+  <img src="/assets/art/tree_apple.webp" width="172" height="218" alt="" loading="lazy" style="left:86.8%;bottom:47.8%;width:8.3%">
+  <svg viewBox="0 0 1440 340"><path class="ln" fill="#130d33" d="M-10 309C30 310 70 310 110 308C150 306 190 303 230 299C270 296 310 291 350 287C390 282 430 278 470 275C510 272 550 271 590 270C630 270 670 271 710 273C750 275 790 279 830 283C870 287 910 292 950 296C990 300 1030 304 1070 306C1110 309 1150 310 1190 310C1230 310 1270 308 1310 305C1350 303 1390 299 1430 294C1437 294 1443 293 1450 292V350H-10Z"/></svg>
+  </div>
   <div class="wrap"><h1>This ring rolled away</h1><p class="lead">We can't find that page. Let's get you back to the carousel.</p>
   <div class="cta"><a class="btn go" href="/">Go to the home page</a><a class="btn" href="/games/chroma-carousel/">Chroma Carousel</a></div></div>
 </section>
@@ -58,6 +67,6 @@
     <div class="legal"><span>&copy; <span data-year>2026</span> YY Games Studio</span><span>Google Play is a trademark of Google LLC.</span></div>
   </div>
 </footer>
-<script src="/assets/site.js?v=3" defer></script>
+<script src="/assets/site.js?v=4" defer></script>
 </body>
 </html>
